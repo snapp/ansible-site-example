@@ -1,0 +1,28 @@
+---
+# https://docs.ansible.com/ansible/latest/collections_guide/collections_installing.html#install-multiple-collections-with-a-requirements-file
+
+collections:
+  - name: https://github.com/snapp/ansible-collection-apps.git
+    type: git
+    version: main
+
+  - name: https://github.com/snapp/ansible-collection-soe.git
+    type: git
+    version: develop
+
+  # https://console.redhat.com/ansible/automation-hub/collections/published/cloud/terraform/
+  - name: cloud.terraform
+    version: '>=4.0.0'
+
+  # https://console.redhat.com/ansible/automation-hub/collections/published/redhat/satellite/
+  # - name: redhat.satellite
+  #   version: '>=5.11.0'
+  # TODO|2024-02-03| Create pull request for snapp/host_collections branch
+  - name: https://github.com/snapp/ansible-collection-satellite.git
+    type: git
+    version: feature/add_host_collections_role
+
+  # FIXME| Move to infra.soe/galaxy.yml
+  # https://docs.ansible.com/ansible/latest/collections/community/general/#plugin-index
+  - name: community.general
+    version: '>=12.6.1'

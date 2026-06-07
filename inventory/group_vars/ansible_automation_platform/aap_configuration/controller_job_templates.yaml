@@ -1,0 +1,431 @@
+---
+
+# NOTE| Every template runs the single site.yml entrypoint and is
+# differentiated only by job_tags (the tag surface from `--list-tags site.yml`).
+# The plays already target inventory groups via `hosts:`,
+# so `limit` is left unset by default and only offered via
+# ask_limit_on_launch where scoping is useful.
+#
+# NOTE| The existing ping entry uses `playbook: site`; the rest use
+# `playbook: site.yml` (the actual file). Reconcile to whichever AAP accepts.
+#
+# FIXME| This file intentionally ships THREE overlapping approaches so
+# they can be compared, then pruned:
+#   Section A - lean domain converge + one ad-hoc launcher
+#   Section B - one template per component / day-2 phase (comprehensive)
+#   Section C - one-time bootstrap installs (flagged, not for schedules)
+# Delete whichever section(s) you don't want to keep.
+
+controller_templates:
+
+  # ---------------------------------------------------------------------------
+  # Connectivity
+  # ---------------------------------------------------------------------------
+  - name: site-example-ping
+    description: Ping all hosts in Standard Operating Environment (SOE)
+    organization: Lab
+    credentials:
+      - Ansible
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site
+    job_tags:
+      - ping
+
+  # ===========================================================================
+  # Section A - Lean: domain converge + ad-hoc launcher
+  # ===========================================================================
+  - name: site-example-converge
+    description: Full site convergence (SOE + ITE application stack)
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    forks: 20
+
+  - name: site-example-soe
+    description: Converge the Standard Operating Environment (SOE) layer
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - redhat
+
+  # NOTE|2026-07-11| Apps templates default to the SOE EE; point them at a
+  # dedicated ITE/apps execution environment if one is defined.
+  - name: site-example-apps
+    description: Converge the Integrated Thinking Environment (ITE) app stack
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - apps
+
+  - name: site-example-adhoc
+    description: Ad-hoc run; operator selects tags, limit and vars at launch
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    ask_tags_on_launch: true
+    ask_skip_tags_on_launch: true
+    ask_limit_on_launch: true
+    ask_variables_on_launch: true
+    ask_job_type_on_launch: true
+
+  # ===========================================================================
+  # Section B - Comprehensive: one template per component / day-2 phase
+  # ===========================================================================
+
+  # --- SOE ---
+  - name: site-example-local-users
+    description: Manage local user accounts
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - local_users
+
+  - name: site-example-local-storage
+    description: Configure local storage (LVM / filesystems)
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - local_storage
+
+  - name: site-example-redhat-register
+    description: Register RHEL hosts (RHSM / RHC) against Satellite
+    organization: Lab
+    credentials:
+      - Ansible
+      - Satellite
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - redhat_register
+
+  - name: site-example-redhat-update
+    description: Patch RHEL hosts (dnf update, optional reboot)
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - redhat_update
+    forks: 10
+    ask_limit_on_launch: true
+    ask_variables_on_launch: true
+
+  - name: site-example-firewall
+    description: Configure host firewall (firewalld / nftables)
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - firewall
+
+  - name: site-example-idm-configure
+    description: Day-2 IdM configuration (users, groups, sudo, HBAC, DNS)
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - idm_configure
+
+  - name: site-example-satellite-configure
+    description: Day-2 Satellite configuration (content, lifecycle, hostgroups)
+    organization: Lab
+    credentials:
+      - Ansible
+      - Satellite
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - satellite_configure
+
+  - name: site-example-keycloak-configure
+    description: Day-2 Keycloak (RHBK) realm, client and role-mapping config
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - keycloak_configure
+
+  - name: site-example-cockpit
+    description: Configure the RHEL Cockpit web console
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - cockpit
+
+  - name: site-example-aap-configure
+    description: Day-2 AAP configuration (controller_configuration dispatch)
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - aap_configure
+
+  - name: site-example-image-builder
+    description: Configure Red Hat Image Builder host
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - image_builder
+
+  - name: site-example-application-server
+    description: Configure application server (Podman, IdM users/groups)
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - application_server
+
+  - name: site-example-scap-remediation
+    description: SCAP remediation and reporting
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - scap_remediation
+    ask_limit_on_launch: true
+    ask_variables_on_launch: true
+
+  # --- Apps (ITE) ---
+  - name: site-example-caddy
+    description: Caddy TLS reverse proxy
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - caddy
+
+  - name: site-example-netbird
+    description: NetBird WireGuard mesh VPN control plane
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - netbird
+
+  - name: site-example-gitea
+    description: Gitea source code management (SCM)
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - gitea
+
+  - name: site-example-ai-inference
+    description: AI inference server (RHAIIS)
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - ai_inference
+
+  - name: site-example-ai-webui
+    description: AI web user interface
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - ai_webui
+
+  - name: site-example-ai-gws
+    description: Google Workspace MCP tool servers (per user)
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - ai_gws
+
+  - name: site-example-code-server
+    description: Code Server web IDE
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - code_server
+
+  # ===========================================================================
+  # Section C - Bootstrap installs (one-time; not for schedules)
+  # ===========================================================================
+  - name: site-example-idm-install
+    description: "[BOOTSTRAP - one-time] Install IdM server/replica"
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - idm_install
+    ask_limit_on_launch: true
+    allow_simultaneous: false
+
+  - name: site-example-satellite-install
+    description: "[BOOTSTRAP - one-time] Install Satellite Server"
+    organization: Lab
+    credentials:
+      - Ansible
+      - Satellite
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - satellite_install
+    ask_limit_on_launch: true
+    allow_simultaneous: false
+
+  - name: site-example-keycloak-install
+    description: "[BOOTSTRAP - one-time] Install Red Hat Build of Keycloak (RHBK)"
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - keycloak_install
+    ask_limit_on_launch: true
+    allow_simultaneous: false
+
+  - name: site-example-aap-install
+    description: "[BOOTSTRAP - one-time] Install Ansible Automation Platform (AAP)"
+    organization: Lab
+    credentials:
+      - Ansible
+    execution_environment: SOE execution environment
+    inventory: site-example
+    project: ansible-site-example
+    scm_branch: main
+    playbook: site.yml
+    job_tags:
+      - aap_install
+    ask_limit_on_launch: true
+    allow_simultaneous: false
+...

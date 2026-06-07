@@ -1,0 +1,59 @@
+---
+# `ansible-playbook site.yml -l application_server -t redhat_idm_users`
+
+redhat_idm_users:
+
+  - description: AI Stack Service Account
+    name:
+      username: ai
+      first: AI
+      last: Service Account
+      full: AI Stack Service Account
+    initials: AI
+    home: /var/lib/ai
+    shell: /sbin/nologin
+    enable_subid: true
+
+  - description: Monitor Service Account
+    name:
+      username: monitor
+      first: Monitor
+      last: Service Account
+      full: Monitor Service Account
+    initials: MON
+    home: /var/lib/monitor
+    shell: /sbin/nologin
+    enable_subid: true
+
+  - description: Caddy Service Account
+    name:
+      username: caddy
+      first: Caddy
+      last: Service Account
+      full: Caddy Service Account
+    initials: CSA
+    home: /var/lib/caddy
+    shell: /sbin/nologin
+    enable_subid: true
+
+  - description: Matrix Service Account
+    name:
+      username: matrix
+      first: Matrix
+      last: Service Account
+      full: Matrix Service Account
+    initials: MSA
+    home: /var/lib/
+    shell: /sbin/nologin
+    enable_subid: true
+
+  - description: NetBird Service Account
+    name:
+      username: netbird
+      first: NetBird
+      last: Service Account
+      full: NetBird Service Account
+    initials: NSA
+    home: /var/lib/netbird
+    shell: /sbin/nologin
+    enable_subid: true

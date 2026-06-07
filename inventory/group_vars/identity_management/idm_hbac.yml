@@ -1,0 +1,12 @@
+---
+# ansible-playbook site.yml -l identity_management -t redhat_idm_hbac
+
+redhat_idm_hbac_rules:
+  - name: allow_all
+    description: Allow users to access any host from any host
+    hostcategory: all
+    servicecategory: all
+    users:
+      - ansible
+      - satellite
+      - csnapp

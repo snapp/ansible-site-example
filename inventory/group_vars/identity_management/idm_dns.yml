@@ -1,0 +1,23 @@
+---
+
+# DNS Global Forwarders
+idm_forwarders:
+  - 9.9.9.9  # Quad 9 privacy-focused DNS
+
+# DNS forward zones
+idm_forwarder_zones:
+  - name: .
+    policy: only  # ALWAYS forward to the specified servers
+    forwarders:
+      - ip_address: 9.9.9.9  # Quad 9 privacy-focused DNS
+    skip_overlap_check: true
+
+# DNS Zones
+idm_dns_zones:
+  - "{{ idm_domain }}"
+  - "lab.{{ idm_domain }}"
+  - "dc1.lab.{{ idm_domain }}"
+
+# The reverse DNS zones to use
+idm_reverse_zones:
+  - 10.0.10.in-addr.arpa

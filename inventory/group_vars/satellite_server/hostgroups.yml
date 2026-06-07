@@ -1,0 +1,169 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/satellite/content/role/hostgroups
+#
+# `ansible-playbook site.yml -l satellite_server -t redhat.satellite.hostgroups`
+
+satellite_hostgroups:
+  - name: prod
+    description: Production Patch Cycle and Service Level Agreement (SLA)
+    organization: "{{ satellite_organization }}"
+    locations: "{{ satellite_location }}"
+    purpose_usage: Production
+    lifecycle_environment: Production
+
+  - name: test
+    description: Test Patch Cycle and Service Level Agreement (SLA)
+    organization: "{{ satellite_organization }}"
+    locations: "{{ satellite_location }}"
+    purpose_usage: Development/Test
+    lifecycle_environment: Test
+
+  - name: rhel
+    description: Red Hat Enterprise Linux (RHEL)
+    organization: "{{ satellite_organization }}"
+    locations: "{{ satellite_location }}"
+    parent: prod
+    content_view: RHEL
+
+  - name: rhel
+    description: Red Hat Enterprise Linux (RHEL)
+    organization: "{{ satellite_organization }}"
+    locations: "{{ satellite_location }}"
+    parent: test
+    content_view: RHEL
+
+  - name: rhel10
+    description: Red Hat Enterprise Linux (RHEL) 10 [2025-2035]
+    organization: "{{ satellite_organization }}"
+    locations: "{{ satellite_location }}"
+    parent: prod
+    content_view: RHEL-10
+
+  - name: rhel10
+    description: Red Hat Enterprise Linux (RHEL) 10 [2025-2035]
+    organization: "{{ satellite_organization }}"
+    locations: "{{ satellite_location }}"
+    parent: test
+    content_view: RHEL-10
+
+  - name: rhel9
+    description: Red Hat Enterprise Linux (RHEL) 9 [2022-2032]
+    organization: "{{ satellite_organization }}"
+    locations: "{{ satellite_location }}"
+    parent: prod
+    content_view: RHEL-9
+
+  - name: rhel9
+    description: Red Hat Enterprise Linux (RHEL) 9 [2022-2032]
+    organization: "{{ satellite_organization }}"
+    locations: "{{ satellite_location }}"
+    parent: test
+    content_view: RHEL-9
+
+  - name: server
+    description: A Server is designed to handle enterprise-level, mission-critical infrastructure services.
+    organization: "{{ satellite_organization }}"
+    locations: "{{ satellite_location }}"
+    parent: "prod/rhel"
+    purpose_role: Red Hat Enterprise Linux (RHEL) Server
+    activation_keys: prod-rhel-server
+
+  - name: workstation
+    description: |-
+      A Workstation is designed for developers and advanced users who need a stable platform for running development tools,
+      graphic design applications, and other desktop applications, but also require powerful networking and development tools.
+    organization: "{{ satellite_organization }}"
+    locations: "{{ satellite_location }}"
+    parent: "prod/rhel"
+    purpose_role: Red Hat Enterprise Linux (RHEL) Workstation
+    activation_keys: prod-rhel-workstation
+
+  - name: server
+    description: A Server is designed to handle enterprise-level, mission-critical infrastructure services.
+    organization: "{{ satellite_organization }}"
+    locations: "{{ satellite_location }}"
+    parent: "test/rhel"
+    purpose_role: Red Hat Enterprise Linux (RHEL) Server
+    activation_keys: test-rhel-server
+
+  - name: workstation
+    description: |-
+      A Workstation is designed for developers and advanced users who need a stable platform for running development tools,
+      graphic design applications, and other desktop applications, but also require powerful networking and development tools.
+    organization: "{{ satellite_organization }}"
+    locations: "{{ satellite_location }}"
+    parent: "test/rhel"
+    purpose_role: Red Hat Enterprise Linux (RHEL) Workstation
+    activation_keys: test-rhel-workstation
+
+  - name: server
+    description: A Server is designed to handle enterprise-level, mission-critical infrastructure services.
+    organization: "{{ satellite_organization }}"
+    locations: "{{ satellite_location }}"
+    parent: "prod/rhel10"
+    purpose_role: Red Hat Enterprise Linux (RHEL) Server
+    activation_keys: prod-rhel10-server
+
+  - name: workstation
+    description: |-
+      A Workstation is designed for developers and advanced users who need a stable platform for running development tools,
+      graphic design applications, and other desktop applications, but also require powerful networking and development tools.
+    organization: "{{ satellite_organization }}"
+    locations: "{{ satellite_location }}"
+    parent: "prod/rhel10"
+    purpose_role: Red Hat Enterprise Linux (RHEL) Workstation
+    activation_keys: prod-rhel10-workstation
+
+  - name: server
+    description: A Server is designed to handle enterprise-level, mission-critical infrastructure services.
+    organization: "{{ satellite_organization }}"
+    locations: "{{ satellite_location }}"
+    parent: "test/rhel10"
+    purpose_role: Red Hat Enterprise Linux (RHEL) Server
+    activation_keys: test-rhel10-server
+
+  - name: workstation
+    description: |-
+      A Workstation is designed for developers and advanced users who need a stable platform for running development tools,
+      graphic design applications, and other desktop applications, but also require powerful networking and development tools.
+    organization: "{{ satellite_organization }}"
+    locations: "{{ satellite_location }}"
+    parent: "test/rhel10"
+    purpose_role: Red Hat Enterprise Linux (RHEL) Workstation
+    activation_keys: test-rhel10-workstation
+
+  - name: server
+    description: A Server is designed to handle enterprise-level, mission-critical infrastructure services.
+    organization: "{{ satellite_organization }}"
+    locations: "{{ satellite_location }}"
+    parent: "prod/rhel9"
+    purpose_role: Red Hat Enterprise Linux (RHEL) Server
+    activation_keys: prod-rhel9-server
+
+  - name: workstation
+    description: |-
+      A Workstation is designed for developers and advanced users who need a stable platform for running development tools,
+      graphic design applications, and other desktop applications, but also require powerful networking and development tools.
+    organization: "{{ satellite_organization }}"
+    locations: "{{ satellite_location }}"
+    parent: "prod/rhel9"
+    purpose_role: Red Hat Enterprise Linux (RHEL) Workstation
+    activation_keys: prod-rhel9-workstation
+
+  - name: server
+    description: A Server is designed to handle enterprise-level, mission-critical infrastructure services.
+    organization: "{{ satellite_organization }}"
+    locations: "{{ satellite_location }}"
+    parent: "test/rhel9"
+    purpose_role: Red Hat Enterprise Linux (RHEL) Server
+    activation_keys: test-rhel9-server
+
+  - name: workstation
+    description: |-
+      A Workstation is designed for developers and advanced users who need a stable platform for running development tools,
+      graphic design applications, and other desktop applications, but also require powerful networking and development tools.
+    organization: "{{ satellite_organization }}"
+    locations: "{{ satellite_location }}"
+    parent: "test/rhel9"
+    purpose_role: Red Hat Enterprise Linux (RHEL) Workstation
+    activation_keys: test-rhel9-workstation

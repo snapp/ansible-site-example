@@ -1,0 +1,70 @@
+---
+# ansible-playbook site.yml -l app-2.lab.example.org -t netbird
+
+netbird_dns_static_hosts:
+  - kc-1.dc1.lab.example.org:192.168.10.4
+
+netbird_dashboard_publish_ports:
+  - '10.0.10.12:8090:80'
+
+netbird_management_publish_ports:
+  - '10.0.10.12:8091:80'
+
+netbird_signal_publish_ports:
+  - '10.0.10.12:8092:80'
+
+# Application Plane namespace / TLS
+# Public FQDN fronted by the Caddy reverse proxy
+netbird_domain: vpn.example.org
+
+# REDO|2026/07/02| Relocate Coturn to DMZ to avoid punching holes to desktop-2.lab.example.org in USG
+netbird_relay_domain: "{{ netbird_domain }}"
+
+netbird_dashboard_url: "https://{{ netbird_domain }}"
+
+# Overlay (MagicDNS-style) domain handed to peers by the Management server.
+netbird_mgmt_dns_domain: ite
+
+# Keycloak / RHBK OIDC federation (Identity Plane: sso.example.org)
+netbird_oidc_base_url: https://sso.example.org
+
+netbird_oidc_realm: "{{ keycloak_primary_realm }}"
+
+# Backend service inside has no business hairpinning out through the DMZ (point to internal keycloak url).
+# Keycloak admin REST base — used by the IdP manager to sync users/groups.
+netbird_oidc_admin_endpoint: "https://kc-1.dc1.lab.example.org/admin/realms/{{ netbird_oidc_realm }}"
+
+netbird_oidc_client_id: "{{ _vault_netbird_oidc_client_id }}"
+
+# netbird_oidc_client_secret: "{{ _vault_netbird_oidc_client_secret }}"
+
+# Confidential client used by Management's IdP manager (client_credentials grant)
+# to read users/groups from Keycloak. Its secret is a deployment secret (below).
+netbird_oidc_backend_client_id: "{{ _vault_netbird_oidc_backend_client_id }}"
+
+# Keycloak 'netbird-backend' client secret
+netbird_oidc_backend_client_secret: "{{ _vault_netbird_oidc_backend_client_secret }}"
+
+# Set to the host's public/1:1-NAT address if Coturn sits behind NAT.
+# Leave empty to let Coturn auto-detect bound interfaces.
+netbird_turn_external_ip: "{{ _vault_netbird_turn_external_ip }}"
+
+# Bind Coturn's STUN/TURN listeners and relay allocations to a single host IP.
+netbird_turn_listening_ip: "{{ _vault_netbird_turn_listening_ip }}"
+
+# shared TURN/relay secret (Management <-> peers)
+netbird_relay_secret: "{{ _vault_netbird_relay_secret }}"
+
+# Coturn long-term-credential password
+netbird_turn_password: "{{ _vault_netbird_turn_password }}"
+
+# Open the STUN/TURN + relay UDP range in firewalld. Disable if a perimeter
+# firewall already governs these ports.
+netbird_manage_firewall: false
+
+# NetBird key for AES-256 encryption of the SQLite database
+#
+# Generate the encryption key once and store it in AAP:
+#   openssl rand -base64 32
+netbird_datastore_encryption_key: "{{ _vault_netbird_datastore_encryption_key }}"
+

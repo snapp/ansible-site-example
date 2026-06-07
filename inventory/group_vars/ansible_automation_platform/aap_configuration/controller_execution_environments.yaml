@@ -1,0 +1,10 @@
+---
+
+controller_execution_environments:
+  - name: SOE execution environment
+    description: Standard Operating Environment (SOE)
+    organization: Lab
+    image: aap.lab.example.org/ee-soe-rhel9:latest
+    pull: always
+...
+

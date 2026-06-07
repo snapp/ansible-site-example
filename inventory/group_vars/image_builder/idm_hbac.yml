@@ -1,0 +1,12 @@
+---
+# ansible-playbook site.yml -l image_builder -t redhat_idm_hbac
+
+redhat_idm_hbac_rules:
+
+  - name: allow_image_builder
+    description: Allow users to access Image Builder
+    servicecategory: all
+    groups:
+      - imagebuilder-users
+    hosts:
+      - app-1.lab.example.org

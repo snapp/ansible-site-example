@@ -1,0 +1,30 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/rhel_system_roles/content/role/firewall/
+#
+# `ansible-playbook site.yml -l redhat -t firewall`
+
+soe_firewall_enabled: true
+soe_firewall_log_denied: all
+soe_firewall_disable_conflicting_services: false
+
+soe_firewall:
+  - previous: replaced
+
+  # TODO| Add firewalld_conf.LogDenied parameter support to redhat.rhel_system_roles.firewall_lib module
+  # - firewalld_conf:
+  #     LogDenied: "{{ soe_firewall_log_denied | default(false) | ternary('all', 'off') }}"
+
+  - zone: soe
+    state: present
+    permanent: true
+
+  - zone: soe
+    service:
+      - dhcpv6-client
+      - ssh
+    state: enabled
+    permanent: true
+
+  - set_default_zone: soe
+    state: enabled
+    permanent: true

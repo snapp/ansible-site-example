@@ -1,0 +1,102 @@
+---
+
+rhbk_user_federation:
+  - realm: "{{ rhbk_realm }}"
+    name: "{{ rhbk_realm }}"
+    provider_id: ldap
+    provider_type: org.keycloak.storage.UserStorageProvider
+    config:
+      vendor: rhds
+      connectionUrl: ldaps://idm-1.dc1.lab.example.org
+      usersDn: cn=users,cn=accounts,dc=example,dc=com
+      bindDn: uid=keycloak,cn=users,cn=accounts,dc=example,dc=com
+      bindCredential: "{{ _vault_redhat_idm_users | selectattr('name.username', 'equalto', 'keycloak') | map(attribute='password') | first }}"
+      useTruststoreSpi: ldapsOnly
+      authType: simple
+      searchScope: 1
+      uuidLDAPAttribute: ipaUniqueID
+      userObjectClasses: inetOrgPerson,organizationalPerson
+      usernameLDAPAttribute: uid
+      rdnLDAPAttribute: uid
+      editMode: READ_ONLY
+      trustEmail: true
+      startTls: false                    # Using LDAPS on port 636
+      syncRegistrations: false
+      fullSyncPeriod: 3600               # Sync every hour
+      changedSyncPeriod: 600             # Sync changed users every 10
+      allowKerberosAuthentication: true  # Kerberos/SPNEGO Authentication
+      kerberosRealm: "{{ idm_domain | upper }}"
+      serverPrincipal: "{{ keycloak_idm_service_principal }}"
+      keyTab: /etc/krb5.keytab
+      useKerberosForPasswordAuthentication: false  # LDAP bind handles typed passwords while Kerberos handles transparent SPNEGO for machines with a valid TGT
+    mappers:
+      - name: groups
+        providerId: group-ldap-mapper
+        config:
+          groups.dn: cn=groups,cn=accounts,dc=example,dc=com
+          mode: READ_ONLY
+          drop.non.existing.groups.during.sync: true
+
+      - name: username
+        providerId: user-attribute-ldap-mapper
+        config:
+          user.model.attribute: username
+          ldap.attribute: uid
+          read.only: true
+          always.read.value.from.ldap: false
+          force.a.default.value: true
+          is.mandatory.in.ldap: true
+
+      - name: first name
+        providerId: user-attribute-ldap-mapper
+        config:
+          user.model.attribute: firstName
+          ldap.attribute: givenName
+          read.only: true
+          always.read.value.from.ldap: true
+          force.a.default.value: true
+          is.mandatory.in.ldap: true
+
+      - name: last name
+        providerId: user-attribute-ldap-mapper
+        config:
+          user.model.attribute: lastName
+          ldap.attribute: sn
+          read.only: true
+          always.read.value.from.ldap: true
+          force.a.default.value: true
+          is.mandatory.in.ldap: true
+
+      - name: email
+        providerId: user-attribute-ldap-mapper
+        config:
+          user.model.attribute: email
+          ldap.attribute: mail
+          read.only: true
+          always.read.value.from.ldap: false
+          force.a.default.value: true
+          is.mandatory.in.ldap: false
+
+      - name: modify date
+        providerId: user-attribute-ldap-mapper
+        config:
+          user.model.attribute: modifyTimestamp
+          ldap.attribute: modifyTimestamp
+          read.only: true
+          always.read.value.from.ldap: true
+          force.a.default.value: true
+          is.mandatory.in.ldap: false
+
+      - name: creation date
+        providerId: user-attribute-ldap-mapper
+        config:
+          user.model.attribute: createTimestamp
+          ldap.attribute: createTimestamp
+          read.only: true
+          always.read.value.from.ldap: true
+          force.a.default.value: true
+          is.mandatory.in.ldap: false
+
+      - name: Kerberos principal attribute mapper
+        providerId: kerberos-principal-attribute-mapper
+

@@ -1,0 +1,4 @@
+---
+# `ansible-playbook site.yml -l redhat -t redhat_update`
+
+soe_redhat_update_enabled: false

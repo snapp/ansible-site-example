@@ -1,0 +1,12 @@
+---
+# ansible-playbook site.yml -l satellite_server -t redhat_idm_hbac
+
+redhat_idm_hbac_rules:
+  - name: allow_satellite_server
+    description: Allow users to access Satellite Services
+    servicecategory: all
+    groups:
+      - satellite-admins
+      - satellite-users
+    hosts:
+      - sat-1.dc1.lab.example.org

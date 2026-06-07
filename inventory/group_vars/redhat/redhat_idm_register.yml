@@ -1,0 +1,26 @@
+---
+# `ansible-playbook site.yml -l redhat -t redhat_idm_register`
+
+# The authorized kerberos principal used to join the IdM realm
+ipaadmin_principal: "{{ _vault_idm_admin_principle }}"
+
+# The password for the IdM principal user
+idm_admin_password: "{{ _vault_idm_admin_password }}"
+
+# SSSD will be configured as a data source for subid
+idm_client_subid: true
+
+# PAM will be configured to create a users home directory if it does not exist
+idm_client_mkhomedir: true
+
+# Settings will be forced even in the error case
+# idm_client_force: true
+
+# Already enrolled host can join again
+# idm_client_force_join: true
+
+# Already joined or partly set-up client can be repaired
+# idm_client_allow_repair: true
+
+# Create DNS A/AAAA records for each IP address on the client
+idm_client_all_ip_addresses: false

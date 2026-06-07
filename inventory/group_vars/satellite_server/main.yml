@@ -1,0 +1,82 @@
+---
+# ansible-playbook site.yml -l satellite_server
+
+redhat_registry_username: "{{ _vault_redhat_registry_username }}"
+redhat_registry_password: "{{ _vault_redhat_registry_password }}"
+
+satellite_idm_service_fqdn: "{{ satellite_hostname }}"
+
+satellite_idm_service_principal: "HTTP/sat-1.dc1.lab.example.org"
+satellite_idm_service_tls_sans:
+  - satellite.lab.example.org
+
+satellite_firewall_zone: soe-redhat_sat
+
+satellite_installer_locale: en_US.UTF-8
+satellite_installer_no_colors: true
+satellite_installer_package: satellite-installer
+satellite_installer_scenario: satellite
+satellite_installer_timeout: 3600
+satellite_installer_verbose: true
+satellite_manifest_download: true
+satellite_manifest_path: "{{ _vault_satellite_manifest_path }}"
+satellite_manifest_uuid: "{{ _vault_satellite_manifest_uuid }}"
+satellite_register_insights: true
+satellite_rhsm_activation_key: "{{ _vault_rhsm_activation_key }}"
+satellite_rhsm_organization: "{{ _vault_rhsm_organization }}"
+satellite_rhsm_password: "{{ _vault_rhsm_password }}"
+satellite_rhsm_username: "{{ _vault_rhsm_username }}"
+
+satellite_installer_options:
+  - --skip-checks-i-know-better
+  - --tuning development
+  - --no-colors
+  - --puppet-runmode none
+
+  - --foreman-initial-organization "{{ satellite_organization }}"
+  - --foreman-initial-location "{{ satellite_location }}"
+  - --foreman-initial-admin-username "{{ satellite_username }}"
+  - --foreman-initial-admin-password "{{ satellite_password }}"
+
+  - --enable-foreman-plugin-discovery
+  - --enable-foreman-plugin-openscap
+  - --enable-foreman-plugin-remote-execution
+  - --enable-foreman-plugin-rh-cloud
+  - --enable-foreman-plugin-webhooks
+
+  - --enable-foreman-proxy-plugin-discovery
+  - --enable-foreman-proxy-plugin-openscap
+
+  - --foreman-plugin-tasks-automatic-cleanup true                             # Enable automatic task cleanup using a cron job
+
+  - --foreman-proxy-content-enable-ansible true                               # Enable the Ansible content feature. This allows syncing, managing, and serving Ansible content.
+  # - --foreman-proxy-content-enable-docker true                                # Disable the container content feature. This allows syncing, managing, and serving container content.
+
+  - --foreman-proxy-dhcp true                                                 # Enable DHCP feature
+  - --foreman-proxy-dhcp-interface eth1                                       # DHCP listen interface
+  - --foreman-proxy-dhcp-gateway 172.16.10.1                                  # DHCP pool gateway
+  - --foreman-proxy-dhcp-nameservers 172.16.10.2                              # DHCP nameservers, comma-separated
+  - --foreman-proxy-dhcp-range '172.16.10.3 172.16.10.254'                    # Space-separated DHCP pool range
+
+  - --foreman-proxy-dns true                                                  # Enable DNS feature
+  - --foreman-proxy-dns-interface eth1                                        # DNS interface
+  - --foreman-proxy-dns-zone pxe.lab.example.org                              # DNS zone name
+  - --foreman-proxy-dns-reverse 10.16.172.in-addr.arpa                        # DNS reverse zone name
+  - --foreman-proxy-dns-forwarders '172.16.10.1'                              # DNS forwarders
+
+  - --foreman-proxy-http true                                                 # Enable HTTP
+  - --foreman-proxy-templates true                                            # Enable templates feature
+  - --foreman-proxy-tftp true                                                 # Enable TFTP feature
+  - --foreman-proxy-tftp-listen-on both                                       # TFTP proxy to listen on https, http, or both
+  - --foreman-proxy-tftp-servername "{{ inventory_hostname }}"                # Defines the TFTP Servername to use, overrides the name in the subnet declaration
+
+  # TODO| Add foreman-prepare-realm admin realm-capsule to soe pre_tasks
+  # kinit admin
+  # foreman-prepare-realm admin realm-capsule
+  # cp /root/freeipa.keytab /etc/foreman-proxy/freeipa.keytab
+  # chown root:foreman-proxy /etc/foreman-proxy/freeipa.keytab
+  # chmod 640 /etc/foreman-proxy/freeipa.keytab
+  - --foreman-proxy-realm true                                                # Enable realm management feature
+  - --foreman-proxy-realm-provider freeipa                                    # Realm management provider
+  - --foreman-proxy-realm-principal "realm-capsule@{{ idm_domain | upper }}"  # Kerberos principal for realm updates
+  - --foreman-proxy-realm-keytab /etc/foreman-proxy/freeipa.keytab            # Kerberos keytab path to authenticate realm updates

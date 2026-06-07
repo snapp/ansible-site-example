@@ -1,0 +1,288 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/satellite/content/role/repositories
+#
+# `ansible-playbook site.yml -l satellite_server -t redhat.satellite.repositories`
+
+satellite_products:
+  - name: Red Hat Enterprise Linux for x86_64
+    repository_sets:
+      - name: Red Hat Enterprise Linux 10 for x86_64 - BaseOS (RPMs)
+        releasever: 10
+      - name: Red Hat Enterprise Linux 10 for x86_64 - BaseOS (RPMs)
+        releasever: 10.2
+      - name: Red Hat Enterprise Linux 10 for x86_64 - AppStream (RPMs)
+        releasever: 10
+      - name: Red Hat Enterprise Linux 10 for x86_64 - AppStream (RPMs)
+        releasever: 10.2
+      - name: Red Hat Enterprise Linux 10 for x86_64 - Extensions (RPMs)
+        releasever: 10
+      - name: Red Hat Enterprise Linux 10 for x86_64 - BaseOS (Kickstart)
+        releasever: 10.2
+      - name: Red Hat Enterprise Linux 10 for x86_64 - AppStream (Kickstart)
+        releasever: 10.2
+      - name: Red Hat Enterprise Linux 9 for x86_64 - BaseOS (RPMs)
+        releasever: 9
+      - name: Red Hat Enterprise Linux 9 for x86_64 - BaseOS (RPMs)
+        releasever: 9.8
+      - name: Red Hat Enterprise Linux 9 for x86_64 - AppStream (RPMs)
+        releasever: 9
+      - name: Red Hat Enterprise Linux 9 for x86_64 - AppStream (RPMs)
+        releasever: 9.8
+      - name: Red Hat Enterprise Linux 9 for x86_64 - BaseOS (Kickstart)
+        releasever: 9.8
+      - name: Red Hat Enterprise Linux 9 for x86_64 - AppStream (Kickstart)
+        releasever: 9.8
+      - name: Red Hat OpenStack Services on OpenShift 18 Tools for RHEL 9 x86_64 (RPMs)
+      - name: Red Hat Satellite Client 6 for RHEL 10 x86_64 (RPMs)
+      - name: Red Hat Satellite Client 6 for RHEL 9 x86_64 (RPMs)
+      - name: Red Hat Satellite Utils 6.19 for RHEL 9 x86_64 (RPMs)
+      - name: Red Hat Satellite Client 6 for RHEL 8 x86_64 (RPMs)
+
+  - name: Red Hat Satellite Capsule
+    repository_sets:
+      - name: Red Hat Satellite Capsule 6.19 for RHEL 9 x86_64 (RPMs)
+
+  - name: Red Hat CodeReady Linux Builder for x86_64
+    repository_sets:
+      - name: Red Hat CodeReady Linux Builder for RHEL 10 x86_64 (RPMs)
+        releasever: 10
+      - name: Red Hat CodeReady Linux Builder for RHEL 9 x86_64 (RPMs)
+        releasever: 9
+
+  - name: Red Hat Ansible Automation Platform
+    repository_sets:
+      - name: Red Hat Ansible Automation Platform 2.7 for RHEL 10 x86_64 (RPMs)
+      - name: Red Hat Ansible Automation Platform 2.7 for RHEL 9 x86_64 (RPMs)
+
+  - name: Red Hat OpenShift Container Platform
+    repository_sets:
+      - name: Red Hat OpenShift Container Platform 4.18 for RHEL 9 x86_64 (RPMs)
+      - name: Logical Volume Manager Storage 4.18 for RHEL 9 x86_64 (RPMs)
+      - name: Ironic content for Red Hat OpenShift Container Platform 4.18 for RHEL 9 x86_64 (RPMs)
+
+  - name: Red Hat Container Native Virtualization
+    repository_sets:
+      - name: Red Hat Container Native Virtualization 4.18 for RHEL 9 x86_64 (RPMs)
+
+  - name: Container Registry
+    label: registry
+    repositories:
+      - name: Red Hat Enterprise Linux (RHEL) 10 - Bootc Base Image
+        label: rhel10_bootc
+        content_type: docker
+        docker_upstream_name: rhel10/rhel-bootc
+        download_policy: on_demand
+        upstream_password: "{{ redhat_registry_password }}"
+        upstream_username: "{{ redhat_registry_username }}"
+        url: https://registry.redhat.io
+        verify_ssl_on_sync: true
+        include_tags:
+          - latest
+      - name: Red Hat Enterprise Linux (RHEL) 10 - Bootc Image Builder
+        label: rhel10_bootc-image-builder
+        content_type: docker
+        docker_upstream_name: rhel10/bootc-image-builder
+        download_policy: on_demand
+        upstream_password: "{{ redhat_registry_password }}"
+        upstream_username: "{{ redhat_registry_username }}"
+        url: https://registry.redhat.io
+        verify_ssl_on_sync: true
+        include_tags:
+          - latest
+      - name: Red Hat Enterprise Linux (RHEL) 9 - Bootc Base Image
+        label: rhel9_bootc
+        content_type: docker
+        docker_upstream_name: rhel9/rhel-bootc
+        download_policy: on_demand
+        upstream_password: "{{ redhat_registry_password }}"
+        upstream_username: "{{ redhat_registry_username }}"
+        url: https://registry.redhat.io
+        verify_ssl_on_sync: true
+        include_tags:
+          - latest
+      - name: Red Hat Enterprise Linux (RHEL) 9 - Bootc Image Builder
+        label: rhel9_bootc-image-builder
+        content_type: docker
+        docker_upstream_name: rhel9/bootc-image-builder
+        download_policy: on_demand
+        upstream_password: "{{ redhat_registry_password }}"
+        upstream_username: "{{ redhat_registry_username }}"
+        url: https://registry.redhat.io
+        verify_ssl_on_sync: true
+        include_tags:
+          - latest
+      - name: Red Hat Universal Base Image (UBI) 10
+        label: ubi10_ubi
+        content_type: docker
+        docker_upstream_name: ubi10/ubi
+        download_policy: on_demand
+        url: https://registry.access.redhat.com
+        verify_ssl_on_sync: true
+        include_tags:
+          - latest
+      - name: Red Hat Universal Base Image (UBI) 9
+        label: ubi9_ubi
+        content_type: docker
+        docker_upstream_name: ubi9/ubi
+        download_policy: on_demand
+        url: https://registry.access.redhat.com
+        verify_ssl_on_sync: true
+        include_tags:
+          - latest
+      # FIXME| 403, message='Forbidden', url='https://registry.redhat.io/v2/rhaiis/vllm-cuda-rhel9/manifests/latest'
+      # - name: Red Hat AI Inference Server (RHAIIS) 9 - CPU
+      #   label: rhaiis_vllm-cpu-rhel9
+      #   content_type: docker
+      #   docker_upstream_name: rhaiis/vllm-cpu-rhel9
+      #   download_policy: on_demand
+      #   upstream_password: "{{ satellite_rhsm_password }}"
+      #   upstream_username: "{{ satellite_rhsm_username }}"
+      #   url: https://registry.redhat.io
+      #   verify_ssl_on_sync: true
+      #   include_tags:
+      #     - latest
+      # - name: Red Hat AI Inference Server (RHAIIS) 9 - Cuda
+      #   label: rhaiis_vllm-cuda-rhel9
+      #   content_type: docker
+      #   docker_upstream_name: rhaiis/vllm-cuda-rhel9
+      #   download_policy: on_demand
+      #   upstream_password: "{{ satellite_rhsm_password }}"
+      #   upstream_username: "{{ satellite_rhsm_username }}"
+      #   url: https://registry.redhat.io
+      #   verify_ssl_on_sync: true
+      #   include_tags:
+      #     - latest
+
+  - name: Extra Packages for Enterprise Linux
+    label: epel
+    repositories:
+      - name: EPEL 10
+        label: epel10
+        arch: x86_64
+        content_type: yum
+        download_policy: on_demand
+        gpg_key: RPM-GPG-KEY-EPEL-10
+        ignorable_content: srpm
+        mirroring_policy: mirror_content_only
+        os_versions: rhel-10
+        unprotected: false
+        url: https://dl.fedoraproject.org/pub/epel/10/Everything/x86_64
+        verify_ssl_on_sync: true
+      - name: EPEL 9
+        label: epel9
+        arch: x86_64
+        content_type: yum
+        download_policy: on_demand
+        gpg_key: RPM-GPG-KEY-EPEL-9
+        ignorable_content: srpm
+        mirroring_policy: mirror_content_only
+        os_versions: rhel-9
+        unprotected: false
+        url: https://dl.fedoraproject.org/pub/epel/9/Everything/x86_64
+        verify_ssl_on_sync: true
+
+  - name: Nvidia
+    label: nvidia
+    repositories:
+      - name: Nvidia Cuda 10
+        label: cuda10
+        arch: x86_64
+        content_type: yum
+        download_policy: on_demand
+        gpg_key: RPM-GPG-KEY-NVIDIA-10
+        ignorable_content: srpm
+        mirroring_policy: mirror_content_only
+        os_versions: rhel-10
+        unprotected: false
+        url: https://developer.download.nvidia.com/compute/cuda/repos/rhel10/x86_64
+        verify_ssl_on_sync: true
+      - name: Nvidia Cuda 9
+        label: cuda9
+        arch: x86_64
+        content_type: yum
+        download_policy: on_demand
+        gpg_key: RPM-GPG-KEY-NVIDIA-9
+        ignorable_content: srpm
+        mirroring_policy: mirror_content_only
+        os_versions: rhel-9
+        unprotected: false
+        url: https://developer.download.nvidia.com/compute/cuda/repos/rhel9/x86_64
+        verify_ssl_on_sync: true
+      - name: Nvidia Container Toolkit
+        label: nvidiactk
+        arch: x86_64
+        content_type: yum
+        download_policy: on_demand
+        gpg_key: RPM-GPG-KEY-NVIDIA-CTK
+        ignorable_content: srpm
+        mirroring_policy: mirror_content_only
+        unprotected: false
+        url: https://nvidia.github.io/libnvidia-container/stable/rpm/x86_64
+        verify_ssl_on_sync: true
+
+  - name: RPM Fusion
+    label: rpmfusion
+    repositories:
+      - name: Free 10
+        label: free10
+        arch: x86_64
+        content_type: yum
+        download_policy: on_demand
+        gpg_key: RPM-GPG-KEY-RPMFUSION-FREE-10
+        ignorable_content: srpm
+        mirroring_policy: mirror_content_only
+        os_versions: rhel-10
+        unprotected: false
+        url: http://download1.rpmfusion.org/free/el/updates/10/x86_64
+        verify_ssl_on_sync: true
+      - name: NonFree 10
+        label: nonfree10
+        arch: x86_64
+        content_type: yum
+        download_policy: on_demand
+        gpg_key: RPM-GPG-KEY-RPMFUSION-NONFREE-10
+        ignorable_content: srpm
+        mirroring_policy: mirror_content_only
+        os_versions: rhel-10
+        unprotected: false
+        url: http://download1.rpmfusion.org/nonfree/el/updates/10/x86_64
+        verify_ssl_on_sync: true
+      - name: Free 9
+        label: free9
+        arch: x86_64
+        content_type: yum
+        download_policy: on_demand
+        gpg_key: RPM-GPG-KEY-RPMFUSION-FREE-9
+        ignorable_content: srpm
+        mirroring_policy: mirror_content_only
+        os_versions: rhel-9
+        unprotected: false
+        url: http://download1.rpmfusion.org/free/el/updates/9/x86_64
+        verify_ssl_on_sync: true
+      - name: NonFree 9
+        label: nonfree9
+        arch: x86_64
+        content_type: yum
+        download_policy: on_demand
+        gpg_key: RPM-GPG-KEY-RPMFUSION-NONFREE-9
+        ignorable_content: srpm
+        mirroring_policy: mirror_content_only
+        os_versions: rhel-9
+        unprotected: false
+        url: http://download1.rpmfusion.org/nonfree/el/updates/9/x86_64
+        verify_ssl_on_sync: true
+
+  - name: Microsoft
+    label: microsoft
+    repositories:
+      - name: Visual Studio Code
+        label: vscode
+        arch: x86_64
+        content_type: yum
+        download_policy: on_demand
+        gpg_key: RPM-GPG-KEY-MICROSOFT
+        ignorable_content: srpm
+        mirroring_policy: mirror_content_only
+        unprotected: false
+        url: https://packages.microsoft.com/yumrepos/vscode
+        verify_ssl_on_sync: true

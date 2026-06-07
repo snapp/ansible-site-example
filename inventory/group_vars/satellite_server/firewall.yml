@@ -1,0 +1,42 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/rhel_system_roles/content/role/firewall/
+#
+# `ansible-playbook site.yml -l satellite_server -t firewall`
+
+soe_firewall:
+  - previous: replaced
+
+  - zone: soe-redhat_sat
+    state: present
+    permanent: true
+
+  - service: soe-redhat_satellite
+    short: SOE Red Hat Satellite
+    description: |-
+      Standard Operating Environment (SOE)
+      Red Hat Satellite
+    port:
+      - 53/tcp           # Domain Name System (DNS)
+      - 53/udp           # Domain Name System (DNS)
+      - 67/udp           # Dynamic Host Configuration Protocol (DHCP)
+      - 69/udp           # Trivial File Transfer Protocol (TFTP)
+      - 80/tcp           # Hypertext Transfer Protocol (HTTP)
+      - 443/tcp          # Hypertext Transfer Protocol Secure (HTTPS)
+      - 5646-5647/tcp    # Katello Agent Advanced Message Queuing Protocol (AMQP)
+      - 5910-5930/tcp    # Browser access to virtual consoles
+      - 8000/tcp         # Template retrieval for client installers, iPXE or UEFI HTTP Boot during provisioning
+      - 9090/tcp         # Capsule Smart Proxy, OpenSCAP, and Host Discovery
+    state: present
+    permanent: true
+
+  - zone: soe-redhat_sat
+    service:
+      - dhcpv6-client
+      - soe-redhat_satellite
+      - ssh
+    state: enabled
+    permanent: true
+
+  - set_default_zone: soe-redhat_sat
+    state: enabled
+    permanent: true

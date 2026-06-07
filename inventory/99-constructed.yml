@@ -1,0 +1,24 @@
+---
+# https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/constructed_inventory.html
+
+plugin: ansible.builtin.constructed
+strict: false
+
+compose:
+  scap_group: scap_profile | regex_replace('xccdf_org.*.content_profile_', '')
+
+groups:
+  # Satellite Hosts
+  satellite_registered: foreman_id is defined
+
+  # Patch Cycle and Service Level Agreement (SLA)
+  prod: group_names | select('match', '^lifecycle_environment_production') | list | length > 0
+  test: group_names | select('match', '^lifecycle_environment_test') | list | length > 0
+
+keyed_groups:
+
+  # Security Content Automation Protocol (SCAP)
+  - key: scap_group
+    parent_group: scap
+    prefix: "scap"
+    separator: "_"

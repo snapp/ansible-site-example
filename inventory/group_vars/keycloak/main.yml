@@ -1,0 +1,95 @@
+---
+# `ansible-playbook site.yml -l keycloak`
+
+keycloak_idm_service_principal: "HTTP/kc-1.dc1.lab.example.org"
+satellite_idm_service_tls_sans:
+  - keycloak.lab.example.org
+keycloak_idm_service_user: "{{ _vault_keycloak_service_user }}"
+keycloak_idm_service_group: "{{ _vault_keycloak_service_group }}"
+
+rhbk_realm: "{{ keycloak_primary_realm }}"
+
+# Public binding for real traffic
+rhbk_http_host: "{{ inventory_hostname }}"
+
+# redhat.rhbk should talk to Keycloak directly via non-proxied url over TLS
+rhbk_url: "https://{{ inventory_hostname }}"
+
+# Accepting X-Forwarded headers can be a security risk if an attacker spoofs them
+# Keycloak 26 highly recommends restricting which IPs are allowed to send those headers
+# rhbk_proxy_trusted_addresses:
+#   - 192.168.10.12  # Internal Reverse Proxy (Caddy)
+
+rhbk_version: 26.4.12
+
+# Offline install requires path on controller to downloaded zip
+# https://access.redhat.com/downloads/content/application-services/RHBK
+rhbk_offline_install: true
+rhbk_download_path: /workspaces/ansible-site-example/files/
+
+# Online install uses rhn_username + rhn_password to download via JBoss Network API
+# https://access.redhat.com/articles/7033107
+# rhn_username: "{{ _vault_rhbk_client_id }}"
+# rhn_password: "{{ _vault_rhbk_client_secret }}"
+
+# Hostname / proxy
+rhbk_hostname: "{{ keycloak_base_url }}"
+rhbk_hostname_admin: "https://keycloak.lab.example.org"
+rhbk_hostname_strict: true
+rhbk_hostname_backchannel_dynamic: false
+
+# The /auth prefix was completely removed in the modern Quarkus distribution
+rhbk_context: ''
+
+# administrative tenant for managing keycloak itself
+rhbk_auth_realm: master
+rhbk_auth_client: admin-cli
+
+rhbk_bootstrap_admin_user: "{{ _vault_keycloak_admin_user }}"
+rhbk_bootstrap_admin_password: "{{ _vault_keycloak_admin_password }}"
+rhbk_admin_user: "{{ _vault_keycloak_admin_user }}"
+rhbk_admin_password: "{{ _vault_keycloak_admin_password }}"
+
+
+# User that runs the service
+rhbk_service_user: "{{ keycloak_idm_service_user }}"
+rhbk_service_group: "{{ keycloak_idm_service_group }}"
+
+# Location of service install
+rhbk_dest: "/opt/{{ keycloak_idm_service_user }}"
+
+# Keycloak should look for the X-Forwarded-* headers that Caddy automatically injects
+rhbk_proxy_headers: xforwarded
+rhbk_proxy_mode: none
+
+# Disable HTTP listener in favor of TLS
+rhbk_http_enabled: false
+
+# public HTTPS listener for real traffic
+rhbk_https_port: 443
+rhbk_https_key_file_enabled: true
+rhbk_cert_file: /etc/pki/keycloak_idm_service/service.crt
+rhbk_key_file: /etc/pki/keycloak_idm_service/private/service.key
+
+# Management interface for health/metrics
+rhbk_health_enabled: true
+rhbk_metrics_enabled: true
+rhbk_http_management_port: 9000
+
+# Logging with auth event detail
+rhbk_log: "file,console"
+rhbk_log_level: "info,org.keycloak.events:debug"
+
+# JVM sizing
+# rhbk_java_heap_opts: "-Xms2g -Xmx4g"
+
+# password blacklists
+# enable the password blacklist policy referencing rockyou-top-1m.txt in each realm's password policy via the admin console
+rhbk_policies:
+  - name: rockyou-top-1m.txt
+    url: https://raw.githubusercontent.com/danielmiessler/SecLists/refs/heads/master/Passwords/Common-Credentials/Pwdb_top-10000000.txt
+    type: password-blacklists
+
+# Service supervision
+rhbk_service_restart_on_failure: true
+rhbk_service_restartsec: 10s

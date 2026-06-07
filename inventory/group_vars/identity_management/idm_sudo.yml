@@ -1,0 +1,14 @@
+---
+# ansible-playbook site.yml -l identity_management -t redhat_idm_sudo
+
+redhat_idm_sudo_rules:
+  - name: allow_all
+    description: Allow all commands
+    runasusercategory: all
+    hostcategory: all
+    cmdcategory: all
+    runasgroupcategory: all
+    users:
+      - ansible
+      - satellite
+      - csnapp

@@ -1,0 +1,30 @@
+test
+collections/ansible_collections
+.env
+.devcontainer/bash_history
+.ansible
+reports
+
+# Ansible files
+**/execution_environments/*/context
+
+# Terraform files
+**/.terraform/
+*.tfvars*
+*.tfstate.backup
+
+# OS files
+*~
+._*
+*.bak
+*.bk
+.bundle
+.cache
+.DS_Store
+.history
+*.old
+*.orig
+.settings
+*.swp
+Thumbs.db
+.Trashes

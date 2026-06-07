@@ -1,0 +1,31 @@
+---
+# https://access.redhat.com/articles/rhc
+# https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html-single/automating_system_administration_by_using_rhel_system_roles/index#using-the-rhc-system-role-to-register-the-system_automating-system-administration-by-using-rhel-system-roles
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/rhel_system_roles/content/role/rhc/
+#
+# `ansible-playbook site.yml -l satellite_server -t redhat_register`
+
+rhc_state: present
+rhc_server:
+  hostname: subscription.rhsm.redhat.com
+  port: 443
+  prefix: /subscription
+  insecure: false
+rhc_baseurl: 'https://cdn.redhat.com'
+rhc_organization: "{{ satellite_rhsm_organization }}"
+rhc_auth:
+  activation_keys:
+    keys:
+      - "{{ _vault_rhsm_activation_key }}"
+rhc_repositories:
+  - name: rhel-9-for-x86_64-baseos-rpms
+    state: enabled
+
+  - name: rhel-9-for-x86_64-appstream-rpms
+    state: enabled
+
+  - name: satellite-maintenance-6.19-for-rhel-9-x86_64-rpms
+    state: enabled
+
+  - name: satellite-6.19-for-rhel-9-x86_64-rpms
+    state: enabled

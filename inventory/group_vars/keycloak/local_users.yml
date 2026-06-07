@@ -1,0 +1,5 @@
+---
+# `ansible-playbook site.yml -l keycloak -t local_users`
+
+# REDO|2026/05/30| rhbk collection requires local user
+local_users: "{{ _vault_local_users }}"

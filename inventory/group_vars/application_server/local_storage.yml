@@ -1,0 +1,63 @@
+---
+# `ansible-playbook site.yml -l application_server -t local_storage`
+
+local_storage_pv:
+  device: /dev/vda
+  partition: 4
+  growfs: true
+
+local_storage_lv:
+  - name: rootvg
+    type: lvm
+    disks:
+      - /dev/vda4
+    volumes:
+      - name: homelv
+        size: 1 GiB
+        mount_point: /home
+        fs_type: xfs
+
+      - name: rootlv
+        size: 8 GiB
+        mount_point: /
+        fs_type: xfs
+
+      - name: tmplv
+        size: 1 GiB
+        mount_point: /tmp
+        fs_type: xfs
+
+      - name: var_lib_ailv
+        size: 250 GiB
+        mount_point: /var/lib/ai
+        fs_type: xfs
+
+      - name: var_lib_monitorlv
+        size: 20 GiB
+        mount_point: /var/lib/monitor
+        fs_type: xfs
+
+      - name: var_lib_matrixlv
+        size: 20 GiB
+        mount_point: /var/lib/matrix
+        fs_type: xfs
+
+      - name: var_log_auditlv
+        size: 1 GiB
+        mount_point: /var/log/audit
+        fs_type: xfs
+
+      - name: var_loglv
+        size: 2 GiB
+        mount_point: /var/log
+        fs_type: xfs
+
+      - name: var_tmplv
+        size: 2 GiB
+        mount_point: /var/tmp
+        fs_type: xfs
+
+      - name: varlv
+        size: 2 GiB
+        mount_point: /var
+        fs_type: xfs

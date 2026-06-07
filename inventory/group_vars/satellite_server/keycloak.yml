@@ -1,0 +1,43 @@
+---
+# ansible-playbook site.yml -l satellite_server -t satellite_keycloak
+#
+# Optional Keycloak SSO for Satellite (web UI + hammer/CLI) via mod_auth_openidc,
+# using the Red Hat supported `keycloak-httpd-client-install` tool (NOT a declarative
+# rhbk_client). Disabled by default so an ordinary site run never touches Satellite
+# authentication; flip satellite_keycloak_enabled to true (or pass -e) to configure it.
+#
+# Local database login stays available regardless, reachable at
+# https://<satellite>/users/login?force_login=true as the break-glass path.
+
+satellite_keycloak_enabled: false
+
+satellite_keycloak_server_url: "{{ keycloak_base_url }}"
+satellite_keycloak_realm: "{{ keycloak_primary_realm }}"
+satellite_keycloak_admin_realm: master
+satellite_keycloak_auth_role: root-admin
+
+# keycloak-httpd-client-install authenticates to Keycloak with an admin account to
+# self-register the foreman-openidc / hammer-openidc clients and mint their secrets on
+# the Satellite host. These vault vars are owned by the keycloak group, which the
+# satellite_server play does not load.
+# NOTE|2026-07-12| In the live inventory define these in group_vars/all/vault.yml (as
+# with _vault_code_server_oauth_client_secret) so both plays resolve the same values.
+satellite_keycloak_admin_username: "{{ _vault_keycloak_admin_user }}"
+satellite_keycloak_admin_password: "{{ _vault_keycloak_admin_password }}"
+
+# Keycloak group -> Satellite user group/role mapping (the AAP authenticator_maps
+# analog). `external[].name` is the value in the OIDC `groups` claim; `auth_source` is
+# the built-in External source that --foreman-keycloak wires up. Groups come from
+# idm_groups.yml. Adjust roles/admin to taste.
+satellite_external_usergroups:
+  - name: satellite-admins
+    admin: true
+    external:
+      - name: satellite-admins
+        auth_source: External
+  - name: satellite-users
+    roles:
+      - Viewer
+    external:
+      - name: satellite-users
+        auth_source: External

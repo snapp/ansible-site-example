@@ -1,0 +1,4 @@
+---
+# ansible-playbook site.yml -l keycloak -t redhat_idm_users
+
+redhat_idm_users: "{{ _vault_redhat_idm_users }}"

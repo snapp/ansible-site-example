@@ -1,0 +1,25 @@
+---
+
+ai_inference_huggingface_api_token: "{{ _vault_ai_inference_huggingface_api_token }}"
+
+ai_inference_vllm_registry_username: "{{ _vault_ai_inference_vllm_registry_username }}"
+ai_inference_vllm_registry_password: "{{ _vault_ai_inference_vllm_registry_password }}"
+
+# https://catalog.redhat.com/en/software/containers/rhaiis/vllm-cuda-rhel9/6825c6b827e18fe3162148a9
+ai_inference_vllm_image: registry.redhat.io/rhaiis/vllm-cuda-rhel9:3.3
+
+ai_inference_vllm_models:
+  - Qwen/Qwen3-VL-8B-Instruct  # ai-vision (dedicated)
+  - nytopop/Qwen3-14B.w8a8     # ai-chat (dedicated)
+  # - ibm-granite/granite-3.3-8b-instruct  # ai-vision (concurrent)
+  # - Qwen/Qwen3-VL-8B-Thinking            # ai-chat (concurrent)
+
+ai_inference_vllm_chat_publish_ports:
+  - '10.0.10.11:8000:8000'
+
+ai_inference_vllm_vision_publish_ports:
+  - '10.0.10.11:8001:8000'
+
+ai_inference_ollama_publish_ports:
+  - '10.0.10.11:11434:11434'
+

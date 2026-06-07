@@ -1,0 +1,10 @@
+---
+# ansible-playbook site.yml -l keycloak -t redhat_idm_groups
+
+redhat_idm_groups:
+  - name: keycloak-admins
+    description: Keycloak Administrators
+    gid: 1000901
+    users:
+      - csnapp
+

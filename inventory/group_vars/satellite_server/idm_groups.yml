@@ -1,0 +1,17 @@
+---
+# ansible-playbook site.yml -l satellite_server -t redhat_idm_groups
+
+redhat_idm_groups:
+  - name: satellite-admins
+    description: Satellite Administrators
+    gid: 1000801
+    users:
+      - csnapp
+
+  - name: satellite-users
+    description: Satellite Server Users
+    gid: 1000802
+    users:
+      - csnapp
+      - user2
+      - user3

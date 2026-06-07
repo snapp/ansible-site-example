@@ -1,0 +1,11 @@
+---
+# ansible-playbook site.yml -l image_builder -t redhat_idm_groups
+
+redhat_idm_groups:
+
+  - name: imagebuilder-users
+    description: Image Builder Users
+    gid: 1000850
+    users:
+      - ansible
+      - csnapp

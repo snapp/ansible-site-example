@@ -1,0 +1,57 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/rhel_idm/content/role/ipaserver/
+#
+# ansible-playbook site.yml -l idm_server
+
+# Check for minimum required memory for the deployment (NOTE: production should leave this enabled)
+ipaserver_mem_check: false
+
+# The primary DNS domain for the IdM server
+ipaserver_domain: "{{ idm_domain }}"
+
+# Active Directory Trust
+ipaserver_setup_adtrust: false
+
+# The NetBIOS name for the IdM domain.
+ipaserver_netbios_name: "{{ idm_domain.split('.')[0] | upper }}"
+
+# Install and configure a Key Recovery Authority (KRA)
+ipaserver_setup_kra: true
+
+# Configure an integrated DNS server, create DNS zone specified by domain
+ipaserver_setup_dns: true
+
+# Disable DNSSEC validation on this server
+ipaserver_no_dnssec_validation: true
+
+# The reverse DNS zones to use
+ipaserver_reverse_zones: "{{ idm_reverse_zones | default([]) }}"
+
+# Allow creation of (reverse) zone even if the zone is already resolvable
+ipaserver_allow_zone_overlap: true
+
+# Try to resolve reverse records and reverse zones for server IP addresses
+ipaserver_auto_reverse: false
+
+# DNS forwarders; if false Root DNS servers will be used instead
+ipaserver_no_forwarders: false
+
+# DNS forwarders
+ipaserver_forwarders: "{{ idm_forwarders | default([]) }}"
+
+# DNS forwarding policy for forwarders
+ipaserver_forward_policy: only
+
+# Generate a CSR for the IPA CA certificate to be signed by an external CA
+ipaserver_external_ca: false
+
+# Disable firewall configuration (soe_firewall will be used instead)
+ipaserver_setup_firewalld: false
+
+# The firewall zone to use (if enabled)
+ipaserver_firewalld_zone: soe-redhat_idm
+
+# keycloak_client_id: "{{ _vault_keycloak_client_id }}"
+# keycloak_client_secret: "{{ _vault_keycloak_client_secret }}"
+# keycloak_url: "{{ _vault_keycloak_url }}"
+# keycloak_realm: "{{ _vault_keycloak_realm }}"

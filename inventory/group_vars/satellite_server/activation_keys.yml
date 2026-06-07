@@ -1,0 +1,241 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/satellite/content/role/activation_keys
+#
+# `ansible-playbook site.yml -l satellite_server -t redhat.satellite.activation_keys`
+
+satellite_rhel10_content_overrides:
+  - label: rhel-10-for-x86_64-baseos-rpms
+    override: enabled
+
+  - label: rhel-10-for-x86_64-appstream-rpms
+    override: enabled
+
+  - label: rhel-10-for-x86_64-extensions-rpms
+    override: disabled
+
+  - label: codeready-builder-for-rhel-10-x86_64-rpms
+    override: enabled
+
+  - label: satellite-client-6-for-rhel-10-x86_64-rpms
+    override: enabled
+
+  - label: ansible-automation-platform-2.7-for-rhel-10-x86_64-rpms
+    override: disabled
+
+satellite_rhel9_content_overrides:
+  - label: rhel-9-for-x86_64-baseos-rpms
+    override: enabled
+
+  - label: rhel-9-for-x86_64-appstream-rpms
+    override: enabled
+
+  - label: codeready-builder-for-rhel-9-x86_64-rpms
+    override: enabled
+
+  - label: satellite-client-6-for-rhel-9-x86_64-rpms
+    override: enabled
+
+  - label: ansible-automation-platform-2.7-for-rhel-9-x86_64-rpms
+    override: disabled
+
+  - label: rhoso-tools-18-for-rhel-9-x86_64-rpms
+    override: disabled
+
+satellite_rhel_content_overrides: "{{ [satellite_rhel10_content_overrides, satellite_rhel9_content_overrides] | flatten(levels=1) }}"
+
+satellite_activation_keys:
+  - name: prod-rhel-server
+    description: Red Hat Enterprise Linux (RHEL) Server
+    host_collections:
+      - Production
+      - RHEL
+      - Server
+    max_hosts: 25
+    purpose_role: Red Hat Enterprise Linux (RHEL) Server
+    purpose_usage: Production
+    service_level: Self-Support
+    auto_attach: true
+    lifecycle_environment: Production
+    content_view: RHEL
+    content_overrides: "{{ satellite_rhel_content_overrides }}"
+
+  - name: prod-rhel-workstation
+    description: Red Hat Enterprise Linux (RHEL) Workstation
+    host_collections:
+      - Production
+      - RHEL
+      - Workstation
+    max_hosts: 25
+    purpose_role: Red Hat Enterprise Linux (RHEL) Workstation
+    purpose_usage: Production
+    service_level: Self-Support
+    auto_attach: true
+    lifecycle_environment: Production
+    content_view: RHEL
+    content_overrides: "{{ satellite_rhel_content_overrides }}"
+
+  - name: test-rhel-server
+    description: Red Hat Enterprise Linux (RHEL) Server
+    host_collections:
+      - Test
+      - RHEL
+      - Server
+    max_hosts: 25
+    purpose_role: Red Hat Enterprise Linux (RHEL) Server
+    purpose_usage: Development/Test
+    service_level: Self-Support
+    auto_attach: true
+    lifecycle_environment: Test
+    content_view: RHEL
+    content_overrides: "{{ satellite_rhel_content_overrides }}"
+
+  - name: test-rhel-workstation
+    description: Red Hat Enterprise Linux (RHEL) Workstation
+    host_collections:
+      - Test
+      - RHEL
+      - Workstation
+    max_hosts: 25
+    purpose_role: Red Hat Enterprise Linux (RHEL) Workstation
+    purpose_usage: Development/Test
+    service_level: Self-Support
+    auto_attach: true
+    lifecycle_environment: Test
+    content_view: RHEL
+    content_overrides: "{{ satellite_rhel_content_overrides }}"
+
+  - name: prod-rhel10-server
+    description: Red Hat Enterprise Linux (RHEL) 10 Server 2025-2035
+    host_collections:
+      - Production
+      - RHEL
+      - RHEL-10
+      - Server
+    max_hosts: 25
+    purpose_role: Red Hat Enterprise Linux (RHEL) Server
+    release_version: 10
+    purpose_usage: Production
+    service_level: Self-Support
+    auto_attach: true
+    lifecycle_environment: Production
+    content_view: RHEL-10
+    content_overrides: "{{ satellite_rhel10_content_overrides }}"
+
+  - name: prod-rhel10-workstation
+    description: Red Hat Enterprise Linux (RHEL) 10 Workstation 2025-2035
+    host_collections:
+      - Production
+      - RHEL
+      - RHEL-10
+      - Workstation
+    max_hosts: 25
+    purpose_role: Red Hat Enterprise Linux (RHEL) Workstation
+    release_version: 10
+    purpose_usage: Production
+    service_level: Self-Support
+    auto_attach: true
+    lifecycle_environment: Production
+    content_view: RHEL-10
+    content_overrides: "{{ satellite_rhel10_content_overrides }}"
+
+  - name: test-rhel10-server
+    description: Red Hat Enterprise Linux (RHEL) 10 Server 2025-2035
+    host_collections:
+      - Test
+      - RHEL
+      - RHEL-10
+      - Server
+    max_hosts: 25
+    purpose_role: Red Hat Enterprise Linux (RHEL) Server
+    release_version: 10
+    purpose_usage: Development/Test
+    service_level: Self-Support
+    auto_attach: true
+    lifecycle_environment: Test
+    content_view: RHEL-10
+    content_overrides: "{{ satellite_rhel10_content_overrides }}"
+
+  - name: test-rhel10-workstation
+    description: Red Hat Enterprise Linux (RHEL) 10 Workstation 2025-2035
+    host_collections:
+      - Test
+      - RHEL
+      - RHEL-10
+      - Workstation
+    max_hosts: 25
+    purpose_role: Red Hat Enterprise Linux (RHEL) Workstation
+    release_version: 10
+    purpose_usage: Development/Test
+    service_level: Self-Support
+    auto_attach: true
+    lifecycle_environment: Test
+    content_view: RHEL-10
+    content_overrides: "{{ satellite_rhel10_content_overrides }}"
+
+  - name: prod-rhel9-server
+    description: Red Hat Enterprise Linux (RHEL) 9 Server 2022-2032
+    host_collections:
+      - Production
+      - RHEL
+      - RHEL-9
+      - Server
+    max_hosts: 25
+    purpose_role: Red Hat Enterprise Linux (RHEL) Server
+    release_version: 9
+    purpose_usage: Production
+    service_level: Self-Support
+    auto_attach: true
+    lifecycle_environment: Production
+    content_view: RHEL-9
+    content_overrides: "{{ satellite_rhel9_content_overrides }}"
+
+  - name: prod-rhel9-workstation
+    description: Red Hat Enterprise Linux (RHEL) 9 Workstation 2022-2032
+    host_collections:
+      - Production
+      - RHEL
+      - RHEL-9
+      - Workstation
+    max_hosts: 25
+    purpose_role: Red Hat Enterprise Linux (RHEL) Workstation
+    release_version: 9
+    purpose_usage: Production
+    service_level: Self-Support
+    auto_attach: true
+    lifecycle_environment: Production
+    content_view: RHEL-9
+    content_overrides: "{{ satellite_rhel9_content_overrides }}"
+
+  - name: test-rhel9-server
+    description: Red Hat Enterprise Linux (RHEL) 9 Server 2022-2032
+    host_collections:
+      - Test
+      - RHEL
+      - RHEL-9
+      - Server
+    max_hosts: 25
+    purpose_role: Red Hat Enterprise Linux (RHEL) Server
+    release_version: 9
+    purpose_usage: Development/Test
+    service_level: Self-Support
+    auto_attach: true
+    lifecycle_environment: Test
+    content_view: RHEL-9
+    content_overrides: "{{ satellite_rhel9_content_overrides }}"
+
+  - name: test-rhel9-workstation
+    description: Red Hat Enterprise Linux (RHEL) 9 Workstation 2022-2032
+    host_collections:
+      - Test
+      - RHEL
+      - RHEL-9
+      - Workstation
+    max_hosts: 25
+    purpose_role: Red Hat Enterprise Linux (RHEL) Workstation
+    release_version: 9
+    purpose_usage: Development/Test
+    service_level: Self-Support
+    auto_attach: true
+    lifecycle_environment: Test
+    content_view: RHEL-9
+    content_overrides: "{{ satellite_rhel9_content_overrides }}"

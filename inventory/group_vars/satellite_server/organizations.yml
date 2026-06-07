@@ -1,0 +1,10 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/satellite/content/role/organizations
+#
+# `ansible-playbook site.yml -l satellite_server -t redhat.satellite.organizations`
+
+satellite_organizations:
+  - name: Example
+    description: Example Org
+    label: example
+    state: present

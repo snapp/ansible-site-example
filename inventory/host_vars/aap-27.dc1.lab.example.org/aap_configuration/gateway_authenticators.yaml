@@ -1,0 +1,43 @@
+---
+
+gateway_authenticators:
+  - name: Local Database Authenticator
+    enabled: true
+    create_objects: true
+    remove_users: false
+    configuration: '{}'
+    type: ansible_base.authentication.authenticator_plugins.local
+    order: '1'
+
+  # NOTE| keycloak slug is immutable and auto-generated when omitted, so a rebuild
+  # mints a new one and orphans every URL that embeds it (LOGIN_REDIRECT_OVERRIDE,
+  # CALLBACK_URL below, and the Keycloak client redirect_uris).
+  - name: Keycloak
+    slug: 6e733451-2865-4b3a-803d-a17e55929ec6
+    enabled: true
+    create_objects: false
+    remove_users: false
+    configuration: |
+      {
+        'ACCESS_TOKEN_METHOD': 'POST',
+        'ADDITIONAL_UNVERIFIED_ARGS': {},
+        'CALLBACK_URL': 'https://aap-27.dc1.lab.example.org/api/gateway/social/complete/6e733451-2865-4b3a-803d-a17e55929ec6/',
+        'GROUPS_CLAIM': 'groups',
+        'ID_KEY': 'sub',
+        'ID_TOKEN_MAX_AGE': 600,
+        'JWT_ALGORITHMS': ['RS256'],
+        'JWT_DECODE_OPTIONS': {},
+        'KEY': 'aap',
+        'OIDC_ENDPOINT': '{{ keycloak_base_url }}/realms/{{ keycloak_primary_realm }}',
+        'REDIRECT_STATE': false,
+        'RESPONSE_TYPE': 'code',
+        'REVOKE_TOKEN_METHOD': 'GET',
+        'SECRET': "{{ _vault_aap_oauth_client_secret }}",
+        'SCOPE': ['openid', 'profile', 'email'],
+        'USERNAME_KEY': 'preferred_username',
+        'VERIFY_SSL': true
+      }
+    type: ansible_base.authentication.authenticator_plugins.oidc
+    order: '2'
+...
+

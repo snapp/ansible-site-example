@@ -1,0 +1,13 @@
+---
+
+hub_ee_repositories:
+  - name: ee-soe-rhel9
+    description: Standard Operating Environment (SOE)
+    registry_path: aap.lab.example.org/ee-soe-rhel9
+    base_path: ee-soe-rhel9
+    pulp_labels: ""
+    repository_version: ""
+    remote: ""
+    private: ""
+...
+

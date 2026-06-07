@@ -1,0 +1,56 @@
+---
+# https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html-single/composing_a_customized_rhel_system_image/index#image-builder-system-requirements-adoc
+#
+# `ansible-playbook site.yml -l keycloak -t local_storage`
+
+local_storage_pv:
+  device: /dev/vda
+  partition: 4
+  growfs: true
+
+local_storage_lv:
+  - name: rootvg
+    type: lvm
+    disks:
+      - /dev/vda4
+    volumes:
+      - name: homelv
+        size: 1 GiB
+        mount_point: /home
+        fs_type: xfs
+
+      - name: rootlv
+        size: 8 GiB
+        mount_point: /
+        fs_type: xfs
+
+      - name: optlv
+        size: 1 GiB
+        mount_point: /opt
+        fs_type: xfs
+
+      - name: tmplv
+        size: 1 GiB
+        mount_point: /tmp
+        fs_type: xfs
+
+      - name: var_log_auditlv
+        size: 2 GiB
+        mount_point: /var/log/audit
+        fs_type: xfs
+
+      - name: var_loglv
+        size: 1 GiB
+        mount_point: /var/log
+        fs_type: xfs
+        mount_options: 'nodev,noexec,nosuid'
+
+      - name: var_tmplv
+        size: 1 GiB
+        mount_point: /var/tmp
+        fs_type: xfs
+
+      - name: varlv
+        size: 3 GiB
+        mount_point: /var
+        fs_type: xfs

@@ -1,0 +1,79 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/satellite/content/role/sync_plans
+#
+# `ansible-playbook site.yml -l satellite_server -t redhat.satellite.sync_plans`
+
+satellite_sync_plans_enabled: true
+
+satellite_sync_plans:
+  - name: Container Registry
+    sync_date: 2026-01-04 00:30:00 MST
+    interval: weekly
+    enabled: "{{ satellite_sync_plans_enabled }}"
+    state: present
+    products:
+      - Container Registry
+
+  - name: Red Hat Enterprise Linux (RHEL)
+    sync_date: 2026-01-04 03:05:00 MST
+    interval: weekly
+    enabled: "{{ satellite_sync_plans_enabled }}"
+    state: present
+    products:
+      - Red Hat Enterprise Linux for x86_64
+
+  - name: CodeReady Linux Builder
+    sync_date: 2026-01-04 00:35:00 MST
+    interval: weekly
+    enabled: "{{ satellite_sync_plans_enabled }}"
+    state: present
+    products:
+      - Red Hat CodeReady Linux Builder for x86_64
+
+  - name: Ansible Automation Platform (AAP)
+    sync_date: 2026-01-04 00:05:00 MST
+    interval: weekly
+    enabled: "{{ satellite_sync_plans_enabled }}"
+    state: present
+    products:
+      - Red Hat Ansible Automation Platform
+
+  - name: OpenShift Container Platform (OCP)
+    sync_date: 2026-01-04 02:05:00 MST
+    interval: weekly
+    enabled: "{{ satellite_sync_plans_enabled }}"
+    state: present
+    products:
+      - Red Hat OpenShift Container Platform
+
+  - name: Extra Packages for Enterprise Linux (EPEL)
+    sync_date: 2026-01-04 01:00:00 MST
+    interval: weekly
+    enabled: "{{ satellite_sync_plans_enabled }}"
+    state: present
+    products:
+      - Extra Packages for Enterprise Linux
+
+  - name: Nvidia
+    sync_date: 2026-01-04 03:00:00 MST
+    interval: weekly
+    enabled: "{{ satellite_sync_plans_enabled }}"
+    state: present
+    products:
+      - Nvidia
+
+  - name: RPM Fusion
+    sync_date: 2026-01-04 05:00:00 MST
+    interval: weekly
+    enabled: "{{ satellite_sync_plans_enabled }}"
+    state: present
+    products:
+      - RPM Fusion
+
+  - name: Microsoft
+    sync_date: 2026-01-04 04:30:00 MST
+    interval: weekly
+    enabled: "{{ satellite_sync_plans_enabled }}"
+    state: present
+    products:
+      - Microsoft

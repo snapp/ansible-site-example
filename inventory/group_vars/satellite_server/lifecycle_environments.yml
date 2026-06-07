@@ -1,0 +1,15 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/satellite/content/role/lifecycle_environments
+#
+# `ansible-playbook site.yml -l satellite_server -t redhat.satellite.lifecycle_environments`
+
+satellite_lifecycle_environments:
+  - name: Test
+    description: Pre-production Test Environment for Quality Assurance
+    label: test
+    prior: Library
+
+  - name: Production
+    description: Production Environment
+    label: prod
+    prior: Test

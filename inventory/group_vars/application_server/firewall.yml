@@ -1,0 +1,34 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/rhel_system_roles/content/role/firewall/
+#
+# `ansible-playbook site.yml -l application_server -t firewall`
+
+soe_firewall:
+  - previous: replaced
+
+  - zone: soe-app_server
+    state: present
+    permanent: true
+
+  - service: soe-application_server
+    short: SOE Application Server
+    description: |-
+      Standard Operating Environment (SOE)
+      Application Server
+    port:
+      - 80/tcp           # Hypertext Transfer Protocol (HTTP)
+      - 443/tcp          # Hypertext Transfer Protocol Secure (HTTPS)
+    state: present
+    permanent: true
+
+  - zone: soe-app_server
+    service:
+      - dhcpv6-client
+      - soe-application_server
+      - ssh
+    state: enabled
+    permanent: true
+
+  - set_default_zone: soe-app_server
+    state: enabled
+    permanent: true

@@ -1,0 +1,37 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/rhel_system_roles/content/role/firewall/
+#
+# `ansible-playbook site.yml -l keycloak -t firewall`
+
+soe_firewall_enabled: true
+
+soe_firewall:
+  - previous: replaced
+
+  - zone: soe-redhat_sso
+    state: present
+    permanent: true
+
+  - service: soe-redhat_keycloak
+    short: SOE Red Hat Build of Keycloak (RHBK)
+    description: |-
+      Standard Operating Environment (SOE)
+      Red Hat Build of Keycloak (RHBK)
+    port:
+      - 443/tcp          # Hypertext Transfer Protocol Secure (HTTPS)
+      - 7800/tcp         # jgroups cluster Unicast data transmission
+      - 57800/tcp        # Failure detection by protocol FD_SOCK2
+    state: present
+    permanent: true
+
+  - zone: soe-redhat_sso
+    service:
+      - dhcpv6-client
+      - soe-redhat_keycloak
+      - ssh
+    state: enabled
+    permanent: true
+
+  - set_default_zone: soe-redhat_sso
+    state: enabled
+    permanent: true

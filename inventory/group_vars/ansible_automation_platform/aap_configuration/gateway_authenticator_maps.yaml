@@ -1,0 +1,34 @@
+---
+
+gateway_authenticator_maps:
+  - name: aap-admins-superuser
+    authenticator: Keycloak
+    map_type: is_superuser
+    role: ''
+    organization: ''
+    team: ''
+    revoke: false
+    triggers: "{'groups': {'has_or': ['aap-admins']}}"
+    order: '1'
+
+  - name: aap-users
+    authenticator: Keycloak
+    map_type: allow
+    role: ""
+    organization: ""
+    team: ""
+    revoke: false
+    triggers: "{'groups': {'has_or': ['aap-users']}}"
+    order: '2'
+
+  - name: aap-users-organization
+    authenticator: Keycloak
+    map_type: organization
+    role: Organization Member
+    organization: Lab
+    team: ""
+    revoke: false
+    triggers: "{'groups': {'has_or': ['aap-users']}}"
+    order: '3'
+...
+

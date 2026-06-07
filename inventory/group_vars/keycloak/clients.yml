@@ -1,0 +1,234 @@
+---
+
+# FIX|2026/06/06| Unable to login to keycloak as user in keycloak-admins
+rhbk_client_rolemappings:
+  - realm: "{{ keycloak_primary_realm }}"
+    group_name: keycloak-admins
+    client_id: realm-management
+    roles:
+      - name: manage-realm
+
+rhbk_user_rolemappings:
+  - realm: "{{ keycloak_primary_realm }}"
+    client_id: realm-management                      # client that OWNS the roles
+    service_account_user_client_id: netbird-backend  # client whose SA receives them
+    roles:
+      - name: view-users
+      - name: query-groups
+
+rhbk_clients:
+  - realm: "{{ keycloak_primary_realm }}"
+    name: Ansible Automation Platform (AAP)
+    description: Red Hat Ansible Automation Platform (AAP)
+    client_id: aap
+    # After saving the Keycloak authenticator in AAP Settings, the authenticator detail page shows the auto-generated callback URL
+    # Don't guess this path or reuse an old Controller URL — it's instance-specific and will be wrong if you hand-build it.
+    redirect_uris:
+      - https://aap.lab.example.org/api/gateway/social/complete/6e733451-2865-4b3a-803d-a17e55929ec6/
+      - https://aap-27.dc1.lab.example.org/api/gateway/social/complete/6e733451-2865-4b3a-803d-a17e55929ec6/
+    web_origins:
+      - +  # derive CORS origins from registered redirect URIs
+    standard_flow_enabled: true
+    direct_access_grants_enabled: false
+    protocol_mappers:
+      - name: groups
+        protocol: openid-connect
+        protocolMapper: oidc-group-membership-mapper
+        config:
+          claim.name: groups
+          full.path: false
+          id.token.claim: true
+          access.token.claim: true
+          userinfo.token.claim: true
+          introspection.token.claim: true
+          lightweight.claim: false
+    enabled: true
+
+  - realm: "{{ keycloak_primary_realm }}"
+    name: Open WebUI
+    description: AI chat and vision interface
+    client_id: webui
+    redirect_uris:
+      - https://webui.lab.example.org/oauth/oidc/callback
+    web_origins:
+      - +  # derive CORS origins from registered redirect URIs
+    standard_flow_enabled: true
+    direct_access_grants_enabled: false
+    protocol_mappers:
+      - name: groups
+        protocol: openid-connect
+        protocolMapper: oidc-group-membership-mapper
+        config:
+          claim.name: groups
+          full.path: false
+          id.token.claim: true
+          access.token.claim: true
+          userinfo.token.claim: true
+          introspection.token.claim: true
+          lightweight.claim: false
+    enabled: true
+
+  - realm: "{{ keycloak_primary_realm }}"
+    name: Matrix Synapse
+    description: Matrix Synapse homeserver
+    client_id: matrix
+    client_authenticator_type: client-secret
+    redirect_uris:
+      - https://matrix.lab.example.org/_synapse/client/oidc/callback
+    web_origins:
+      - +  # derive CORS origins from registered redirect URIs
+    standard_flow_enabled: true
+    direct_access_grants_enabled: false
+    protocol_mappers:
+      - name: groups
+        protocol: openid-connect
+        protocolMapper: oidc-group-membership-mapper
+        config:
+          claim.name: groups
+          full.path: false
+          id.token.claim: true
+          access.token.claim: true
+          userinfo.token.claim: true
+          introspection.token.claim: true
+          lightweight.claim: false
+    enabled: true
+
+  - realm: "{{ keycloak_primary_realm }}"
+    name: Grafana
+    description: Grafana monitoring dashboard
+    client_id: grafana
+    client_authenticator_type: client-secret
+    redirect_uris:
+      - https://monitor.lab.example.org/login/generic_oauth
+    web_origins:
+      - +  # derive CORS origins from registered redirect URIs
+    standard_flow_enabled: true
+    direct_access_grants_enabled: false
+    protocol_mappers:
+      - name: groups
+        protocol: openid-connect
+        protocolMapper: oidc-group-membership-mapper
+        config:
+          claim.name: groups
+          full.path: false
+          id.token.claim: true
+          access.token.claim: true
+          userinfo.token.claim: true
+          introspection.token.claim: true
+          lightweight.claim: false
+    enabled: true
+
+  # code-server — CONFIDENTIAL client used by the oauth2-proxy sidecar that Caddy
+  # calls via forward_auth. code-server has no OIDC of its own, so the proxy is the
+  # client. One vhost serves every developer; Caddy routes on preferred_username.
+  #
+  # The audience mapper is MANDATORY: oauth2-proxy's keycloak-oidc provider rejects
+  # every token whose audience is not its own client id.
+  #
+  # NOTE|2026-07-09| `secret` is declared here (unlike the clients above, whose
+  # secrets Keycloak mints and an operator copies out by hand) so that Keycloak and
+  # the oauth2-proxy container both read the one _vault_ value and the deployment is
+  # reproducible from scratch.
+  - realm: "{{ keycloak_primary_realm }}"
+    name: Code Server
+    description: code-server web IDE (via oauth2-proxy forward-auth)
+    client_id: code-server
+    public_client: false
+    client_authenticator_type: client-secret
+    secret: "{{ _vault_code_server_oauth_client_secret }}"
+    redirect_uris:
+      - https://code.lab.example.org/oauth2/callback
+    web_origins:
+      - +  # derive CORS origins from registered redirect URIs
+    standard_flow_enabled: true
+    direct_access_grants_enabled: false
+    protocol_mappers:
+      # full.path=false -> the claim carries bare names (code-server-users), which is
+      # what oauth2-proxy's OAUTH2_PROXY_ALLOWED_GROUPS must match. No leading slash.
+      - name: groups
+        protocol: openid-connect
+        protocolMapper: oidc-group-membership-mapper
+        config:
+          claim.name: groups
+          full.path: false
+          id.token.claim: true
+          access.token.claim: true
+          userinfo.token.claim: true
+          introspection.token.claim: true
+          lightweight.claim: false
+      # oauth2-proxy (keycloak-oidc) validates the access-token audience.
+      - name: code-server-audience
+        protocol: openid-connect
+        protocolMapper: oidc-audience-mapper
+        config:
+          included.client.audience: code-server
+          id.token.claim: false
+          access.token.claim: true
+          introspection.token.claim: true
+    enabled: true
+
+  # NetBird dashboard + native client — PUBLIC client (PKCE, device-authorization).
+  # NOTE|2026-06-28| redhat.rhbk.rhbk_client only maps public_client, standard_flow_enabled,
+  # redirect_uris, web_origins, secret, and protocol_mappers. PKCE
+  # (pkce.code.challenge.method=S256) and the device-authorization grant must be
+  # enabled on this client in Keycloak until the module exposes those attributes.
+  # dashboard + native clients + device flow
+  - realm: "{{ keycloak_primary_realm }}"
+    name: NetBird
+    description: NetBird dashboard and native client (public, PKCE + device flow)
+    client_id: netbird
+    public_client: true
+    redirect_uris:
+      - https://vpn.example.org/peers
+      - https://vpn.example.org/add-peers
+      - https://netbird.lab.example.org/
+      - https://netbird.lab.example.org/peers
+      - https://netbird.lab.example.org/add-peers
+      - http://localhost:53000
+    web_origins:
+      - https://vpn.example.org
+      - https://netbird.lab.example.org
+    standard_flow_enabled: true
+    direct_access_grants_enabled: false
+    protocol_mappers:
+      - name: groups
+        protocol: openid-connect
+        protocolMapper: oidc-group-membership-mapper
+        config:
+          claim.name: groups
+          full.path: false
+          id.token.claim: true
+          access.token.claim: true
+          userinfo.token.claim: true
+          introspection.token.claim: true
+          lightweight.claim: false
+      # NetBird validates the access-token audience against its client id.
+      - name: netbird-audience
+        protocol: openid-connect
+        protocolMapper: oidc-audience-mapper
+        config:
+          included.client.audience: netbird
+          id.token.claim: false
+          access.token.claim: true
+          introspection.token.claim: true
+    optional_client_scopes:
+      - offline_access
+    attributes:
+      pkce.code.challenge.method: S256
+      oauth2.device.authorization.grant.enabled: true
+    enabled: true
+
+  # NetBird Management IdP sync — CONFIDENTIAL client (client_credentials).
+  # NOTE|2026-06-28| Enable "Service accounts" on this client and grant its service
+  # account the realm-management roles view-users + query-groups (rhbk_client cannot
+  # set service-account roles; do it in the Keycloak console or via a follow-up task).
+  - realm: "{{ keycloak_primary_realm }}"
+    name: NetBird Backend
+    description: NetBird Management IdP manager (service account / client_credentials)
+    client_id: netbird-backend
+    public_client: false
+    client_authenticator_type: client-secret
+    service_accounts_enabled: true
+    standard_flow_enabled: false
+    direct_access_grants_enabled: false
+    enabled: true

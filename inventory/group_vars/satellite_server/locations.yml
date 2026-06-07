@@ -1,0 +1,17 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/satellite/content/role/locations
+#
+# `ansible-playbook site.yml -l satellite_server -t redhat.satellite.locations`
+
+satellite_locations:
+  - name: DC1
+    description: Data Center 1
+    organizations:
+      - Example
+    state: present
+
+  - name: DC2
+    description: Data Center 2
+    organizations:
+      - Example
+    state: present

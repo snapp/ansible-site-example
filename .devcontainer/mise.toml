@@ -1,0 +1,12 @@
+[tools]
+usage                        = "latest"
+pre-commit                   = "4.5.1"
+"github:coder/code-server"   = "4.127.0"
+
+[tasks.code-server-start]
+description = "Start code-server for browser access to /workspaces"
+run = "setsid --fork env -u VSCODE_IPC_HOOK_CLI code-server --bind-addr 0.0.0.0:8080 /workspaces/ansible-site-example >> /tmp/code-server.log 2>&1"
+
+[tasks.code-server-stop]
+description = "Stop code-server"
+run = "pkill -f 'github-coder-code-server.*/workspaces'"

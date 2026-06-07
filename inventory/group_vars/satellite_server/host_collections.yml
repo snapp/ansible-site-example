@@ -1,0 +1,28 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/satellite/content/role/host_collections
+#
+# `ansible-playbook site.yml -l satellite_server -t redhat.satellite.host_collections`
+
+satellite_host_collections:
+  - name: Server
+    description: Red Hat Enterprise Linux (RHEL) Server is designed to handle enterprise-level, mission-critical infrastructure services.
+
+  - name: Workstation
+    description: |-
+      Red Hat Enterprise Linux (RHEL) Workstation is designed for developers and advanced users who need a stable platform for running
+      development tools, graphic design applications, and other desktop applications, but also require powerful networking and development tools.
+
+  - name: Production
+    description: Production Patch Cycle and Service Level Agreement (SLA)
+
+  - name: Test
+    description: Test Patch Cycle and Service Level Agreement (SLA)
+
+  - name: RHEL
+    description: Red Hat Enterprise Linux (RHEL)
+
+  - name: RHEL-10
+    description: Red Hat Enterprise Linux (RHEL) 10
+
+  - name: RHEL-9
+    description: Red Hat Enterprise Linux (RHEL) 9

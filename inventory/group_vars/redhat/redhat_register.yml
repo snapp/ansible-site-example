@@ -1,0 +1,38 @@
+---
+# https://access.redhat.com/articles/rhc
+# https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/10/html-single/automating_system_administration_by_using_rhel_system_roles/index#using-the-rhc-system-role-to-register-the-system_automating-system-administration-by-using-rhel-system-roles
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/rhel_system_roles/content/role/rhc/
+#
+# `ansible-playbook site.yml -l redhat -t redhat_register
+
+satellite_location: DC1
+satellite_organization: Example
+satellite_activation_keys:
+  - prod-rhel10-server
+satellite_host_group: prod/rhel10/server
+
+satellite_hostname: "{{ _vault_satellite_hostname }}"
+satellite_server_url: "https://{{ _vault_satellite_hostname }}"
+satellite_baseurl: "https://{{ _vault_satellite_hostname }}/pulp/content"
+satellite_username: "{{ _vault_satellite_username }}"
+satellite_password: "{{ _vault_satellite_password }}"
+satellite_validate_certs: true
+
+rhc_state: present
+rhc_server:
+  hostname: "{{ satellite_hostname }}"
+  port: "{{ satellite_port | default(443) }}"
+  prefix: "{{ satellite_prefix | default('/rhsm') }}"
+  insecure: false
+rhc_baseurl: "{{ satellite_baseurl }}"
+rhc_organization: "{{ satellite_organization }}"
+rhc_auth:
+  activation_keys:
+    keys: "{{ satellite_activation_keys }}"
+rhc_insights:
+  state: present
+  autoupdate: true
+  remediation: present
+  tags:
+    - "{{ satellite_location }}"
+    - "{{ satellite_organization }}"

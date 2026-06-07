@@ -1,0 +1,77 @@
+{
+  "folders": [
+    {
+      "name": "🌐 example.org",
+      "path": "."
+    },
+    {
+      "name": "🅐 infra.apps",
+      "path": "/workspaces/ansible-collection-apps"
+    },
+    {
+      "name": "🅐 infra.soe",
+      "path": "/workspaces/ansible-collection-soe"
+    },
+    {
+      "name": "🏗️ KVM",
+      "path": "/workspaces/terraform-modules-libvirt"
+    },
+    {
+      "name": "🏗️ OpenStack",
+      "path": "/workspaces/terraform-modules-openstack"
+    },
+    {
+      "name": "🏗️ vSphere",
+      "path": "/workspaces/terraform-modules-vsphere"
+    },
+    {
+      "name": "🏭 Image Builder",
+      "path": "/workspaces/image_builder"
+    }
+  ],
+  "extensions": {
+    "recommendations": [
+      "github.vscode-github-actions",
+      "ms-python.python",
+      "redhat.ansible"
+    ]
+  },
+  "settings": {
+    "explorer.autoReveal": true,
+    "extensions.disabled": [
+      "github.copilot"
+    ],
+    "github.copilot.inlineSuggest.enabled": false,
+    "git.enabled": true,
+    "files.exclude": {
+      "**/.*code-workspace": false,
+      "**/.ansible-lint": false,
+      "**/.ansible": false,
+      "**/.checkov.yaml": false,
+      "**/.devcontainer": false,
+      "**/.env": false,
+      "**/.github": false,
+      "**/.gitignore": false,
+      "**/.mailmap": false,
+      "**/.pre-commit-config.yaml": false,
+      "**/.swp": false,
+      "**/.terraform*": false,
+      "**/*tfstate*": false,
+      "**/.tflint.hcl": false,
+      "**/.trivyignore": false,
+      "**/.vscode": false,
+      "**/.yamllint": false,
+      "**/ansible.cfg": false,
+      "**/CHANGELOG.rst": false,
+      "**/CONTRIBUTING.md": false,
+      "**/cspell.config.yml": false,
+      "**/galaxy.yml": false,
+      "**/LICENSE": false,
+      "**/Makefile": false,
+      "**/README.md": false,
+      "**/requirements.txt": false
+    },
+    "files.watcherExclude": {},
+    "search.exclude": {}
+  }
+}

@@ -1,0 +1,34 @@
+---
+# `ansible-playbook site.yml -l app-1.lab.example.org -t code_server`
+#
+# Secrets come from AAP credential injectors / vault, never committed:
+#   _vault_code_server_<username>_password  # per developer; openssl rand -base64 24
+
+# One public hostname for every developer. Keycloak decides who you are and the
+# Caddy site block on app-2 routes you to your own backend. Must match the
+# oauth2-proxy redirect URI and the `code-server` Keycloak client.
+code_server_domain: code.lab.example.org
+
+# This host's internal address. Caddy runs on app-2 and reaches these ports across
+# 10.0.10.0/24, so the per-developer ports must be published here, not on loopback.
+code_server_bind_address: 10.0.10.11
+
+# The perimeter firewall and soe_firewall already govern this host
+# (soe_firewall_enabled: false in host_vars/.../firewall.yml).
+code_server_manage_firewall: false
+
+# ---------------------------------------------------------------------------
+# One rootless container per developer, each under their OWN OS/IdM account.
+#
+# `username` is the ROUTING KEY: Caddy matches it against the Keycloak
+# preferred_username claim, so it must equal the developer's IdM uid exactly.
+# Each must also be a member of the `code-server-users` IdM group, or
+# oauth2-proxy answers 403 before Caddy ever routes.
+#
+# Ports are explicit and must stay stable — each is baked into that developer's
+# Caddy matcher. Reordering this list must never reassign one.
+# ---------------------------------------------------------------------------
+code_server_users:
+  - username: csnapp
+    port: 8443
+    password: "{{ _vault_code_server_example_password }}"

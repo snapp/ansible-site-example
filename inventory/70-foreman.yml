@@ -1,0 +1,21 @@
+---
+# https://docs.ansible.com/ansible/latest/plugins/inventory.html
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/satellite/content/inventory/foreman/
+
+# FOREMAN_* environment variables provide server_url, username, and password
+plugin: redhat.satellite.foreman
+
+validate_certs: true
+
+group_prefix: ''
+
+want_facts: true
+want_host_group: false
+want_hostcollections: true
+want_ipv4: true
+want_ipv6: false
+want_location: false
+want_organization: false
+want_params: true
+want_subnet: false
+want_subnet_v6: false

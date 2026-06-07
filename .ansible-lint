@@ -1,0 +1,13 @@
+---
+# https://ansible-lint.readthedocs.io/configuring/
+profile: production
+
+# var-naming[no-role-prefix] requires every role variable to carry the role name
+# as a prefix. This produces excessive noise for shared/external variable names
+# (e.g. postgres_password, vision_api_base_url) and short-prefix conventions
+# (monitor_* in the monitoring role). Suppressing at project level.
+skip_list:
+  - galaxy[no-changelog]       # private collection — not published to Galaxy
+  - galaxy[no-repository]      # private collection — no upstream repository URL
+  - galaxy[no-runtime]         # private collection — meta/runtime.yml not needed
+  - galaxy[tags]               # private collection — Galaxy tag taxonomy not enforced

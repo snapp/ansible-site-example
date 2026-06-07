@@ -1,0 +1,6 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/rhel_system_roles/content/role/firewall/
+
+soe_firewall_enabled: false
+
+soe_firewall: []

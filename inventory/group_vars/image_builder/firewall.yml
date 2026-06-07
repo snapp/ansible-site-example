@@ -1,0 +1,25 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/rhel_system_roles/content/role/firewall/
+#
+# `ansible-playbook site.yml -l image_builder -t firewall`
+
+soe_firewall_enabled: true
+
+soe_firewall:
+  - previous: replaced
+
+  - zone: soe-redhat_ib
+    state: present
+    permanent: true
+
+  - zone: soe-redhat_ib
+    service:
+      - dhcpv6-client
+      - https
+      - ssh
+    state: enabled
+    permanent: true
+
+  - set_default_zone: soe-redhat_ib
+    state: enabled
+    permanent: true

@@ -1,0 +1,135 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/satellite/content/role/content_views
+#
+# `ansible-playbook site.yml -l satellite_server -t redhat.satellite.content_views`
+
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/satellite/content/role/content_view_version_cleanup
+satellite_content_view_version_cleanup_keep: 2
+
+satellite_content_views:
+  - name: LEAPP 9 to 10
+    label: leapp_9_to_10
+    description: Upgrade Red Hat Enterprise Linux (RHEL) 9 to 10
+    state: present
+    auto_publish: false
+    solve_dependencies: false
+    composite: false
+    rolling: false
+    repositories:
+      - name: Red Hat Enterprise Linux 10 for x86_64 - BaseOS RPMs 10.2
+        product: Red Hat Enterprise Linux for x86_64
+      - name: Red Hat Enterprise Linux 10 for x86_64 - AppStream RPMs 10.2
+        product: Red Hat Enterprise Linux for x86_64
+      - name: Red Hat Enterprise Linux 9 for x86_64 - BaseOS RPMs 9.8
+        product: Red Hat Enterprise Linux for x86_64
+      - name: Red Hat Enterprise Linux 9 for x86_64 - AppStream RPMs 9.8
+        product: Red Hat Enterprise Linux for x86_64
+    force_promote: "{{ satellite_publish_content_views | default(false) }}"
+
+  - name: RHEL-10
+    label: rhel10
+    description: Red Hat Enterprise Linux (RHEL) 10
+    state: present
+    auto_publish: false
+    solve_dependencies: false
+    composite: false
+    rolling: false
+    repositories:
+      - name: Red Hat Enterprise Linux 10 for x86_64 - BaseOS RPMs 10
+        product: Red Hat Enterprise Linux for x86_64
+      - name: Red Hat Enterprise Linux 10 for x86_64 - AppStream RPMs 10
+        product: Red Hat Enterprise Linux for x86_64
+      - name: Red Hat Enterprise Linux 10 for x86_64 - Extensions RPMs 10
+        product: Red Hat Enterprise Linux for x86_64
+      - name: Red Hat Enterprise Linux 10 for x86_64 - BaseOS Kickstart 10.2
+        product: Red Hat Enterprise Linux for x86_64
+      - name: Red Hat Enterprise Linux 10 for x86_64 - AppStream Kickstart 10.2
+        product: Red Hat Enterprise Linux for x86_64
+      - name: Red Hat CodeReady Linux Builder for RHEL 10 x86_64 RPMs 10
+        product: Red Hat CodeReady Linux Builder for x86_64
+      - name: Red Hat Satellite Client 6 for RHEL 10 x86_64 RPMs
+        product: Red Hat Enterprise Linux for x86_64
+      - name: Red Hat Ansible Automation Platform 2.7 for RHEL 10 x86_64 RPMs
+        product: Red Hat Ansible Automation Platform
+      - name: EPEL 10
+        product: Extra Packages for Enterprise Linux
+      - name: Nvidia Cuda 10
+        product: Nvidia
+      - name: Nvidia Container Toolkit
+        product: Nvidia
+      - name: Free 10
+        product: RPM Fusion
+      - name: NonFree 10
+        product: RPM Fusion
+      - name: Visual Studio Code
+        product: Microsoft
+      - name: Red Hat Enterprise Linux (RHEL) 10 - Bootc Base Image
+        product: Container Registry
+      - name: Red Hat Enterprise Linux (RHEL) 10 - Bootc Image Builder
+        product: Container Registry
+      - name: Red Hat Universal Base Image (UBI) 10
+        product: Container Registry
+    force_promote: "{{ satellite_publish_content_views | default(false) }}"
+
+  - name: RHEL-9
+    label: rhel9
+    description: Red Hat Enterprise Linux (RHEL) 9
+    state: present
+    auto_publish: false
+    solve_dependencies: false
+    composite: false
+    rolling: false
+    repositories:
+      - name: Red Hat Enterprise Linux 9 for x86_64 - BaseOS RPMs 9
+        product: Red Hat Enterprise Linux for x86_64
+      - name: Red Hat Enterprise Linux 9 for x86_64 - AppStream RPMs 9
+        product: Red Hat Enterprise Linux for x86_64
+      - name: Red Hat Enterprise Linux 9 for x86_64 - BaseOS Kickstart 9.8
+        product: Red Hat Enterprise Linux for x86_64
+      - name: Red Hat Enterprise Linux 9 for x86_64 - AppStream Kickstart 9.8
+        product: Red Hat Enterprise Linux for x86_64
+      - name: Red Hat CodeReady Linux Builder for RHEL 9 x86_64 RPMs 9
+        product: Red Hat CodeReady Linux Builder for x86_64
+      - name: Red Hat Satellite Utils 6.19 for RHEL 9 x86_64 RPMs
+        product: Red Hat Enterprise Linux for x86_64
+      - name: Red Hat Satellite Client 6 for RHEL 9 x86_64 RPMs
+        product: Red Hat Enterprise Linux for x86_64
+      - name: Red Hat OpenStack Services on OpenShift 18 Tools for RHEL 9 x86_64 RPMs
+        product: Red Hat Enterprise Linux for x86_64
+      - name: Red Hat Ansible Automation Platform 2.7 for RHEL 9 x86_64 RPMs
+        product: Red Hat Ansible Automation Platform
+      - name: EPEL 9
+        product: Extra Packages for Enterprise Linux
+      - name: Nvidia Cuda 9
+        product: Nvidia
+      - name: Nvidia Container Toolkit
+        product: Nvidia
+      - name: Free 9
+        product: RPM Fusion
+      - name: NonFree 9
+        product: RPM Fusion
+      - name: Visual Studio Code
+        product: Microsoft
+      - name: Red Hat Universal Base Image (UBI) 9
+        product: Container Registry
+      # FIXME| 403, message='Forbidden', url='https://registry.redhat.io/v2/rhaiis/vllm-cuda-rhel9/manifests/latest'
+      # - name: Red Hat AI Inference Server (RHAIIS) 9 - CPU
+      #   product: Container Registry
+      # - name: Red Hat AI Inference Server (RHAIIS) 9 - Cuda
+      #   product: Container Registry
+    force_promote: "{{ satellite_publish_content_views | default(false) }}"
+
+  - name: RHEL
+    label: rhel
+    description: Red Hat Enterprise Linux (RHEL)
+    state: present
+    auto_publish: false
+    solve_dependencies: false
+    composite: true
+    rolling: false
+    components:
+      - content_view: RHEL-10
+        latest: true
+      - content_view: RHEL-9
+        latest: true
+    force_promote: "{{ satellite_publish_content_views | default(false) }}"

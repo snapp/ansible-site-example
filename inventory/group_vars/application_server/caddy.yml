@@ -1,0 +1,68 @@
+---
+
+caddy_acme_ca: https://idm-1.dc1.lab.example.org/acme/directory
+
+webui_domain: webui.example.org
+webui_proxy: 127.0.0.1:8080
+
+matrix_domain: matrix.example.org
+matrix_proxy: 127.0.0.1:8008
+
+netbird_domain: netbird.ite.example.org
+netbird_relay_domain: netbird.ite.example.org
+netbird_dashboard_proxy: 127.0.0.1:8090
+netbird_management_proxy: 127.0.0.1:8091
+netbird_signal_proxy: 127.0.0.1:8092
+
+caddy_domains:
+  - |
+    {
+      # IdM ACME does not support Caddy default key type (ECDSA)
+      # Set global key type to RSA
+      key_type rsa4096
+    }
+  - |
+    {{ webui_domain }} {
+      reverse_proxy {{ webui_proxy }}
+
+      tls {
+          ca {{ caddy_acme_ca }}
+          ca_root /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+      }
+    }
+  - |
+    {{ netbird_domain }} {
+      # Management gRPC (peer control channel) and Signal gRPC are HTTP/2 cleartext
+      # (h2c) behind the proxy; the REST API and dashboard SPA are plain HTTP.
+      # Caddy sorts these matchers by specificity, so /* is evaluated last.
+      reverse_proxy /management.ManagementService/* h2c://{{ netbird_management_proxy }}
+      reverse_proxy /signalexchange.SignalExchange/* h2c://{{ netbird_signal_proxy }}
+      reverse_proxy /api/* {{ netbird_management_proxy }}
+      reverse_proxy /* {{ netbird_dashboard_proxy }}
+
+      tls {
+          ca {{ caddy_acme_ca }}
+          ca_root /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+      }
+    }
+  # - |
+  #   {{ matrix_domain }} {
+  #     reverse_proxy {{ matrix_proxy }}
+
+  #     tls {
+  #         ca {{ caddy_acme_ca }}
+  #         ca_root /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+  #     }
+
+  #     # Matrix federation server discovery
+  #     @server_well_known path /.well-known/matrix/server
+  #     respond @server_well_known `{"m.server":"{{ matrix_domain }}:443"}` 200 {
+  #         close
+  #     }
+
+  #     # Element X / Matrix client homeserver discovery
+  #     @client_well_known path /.well-known/matrix/client
+  #     respond @client_well_known `{"m.homeserver":{"base_url":"https://{{ matrix_domain }}"}}` 200 {
+  #         close
+  #     }
+  #   }

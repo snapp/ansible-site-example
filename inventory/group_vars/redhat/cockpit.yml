@@ -1,0 +1,12 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/rhel_system_roles/content/role/cockpit/
+#
+# `ansible-playbook site.yml -l redhat -t cockpit
+
+soe_redhat_cockpit_enabled: false
+soe_redhat_cockpit_started: false
+soe_redhat_cockpit_port: 9090
+soe_redhat_cockpit_zone: public
+soe_redhat_cockpit_packages:
+  - cockpit-system
+  - cockpit-ws

@@ -1,0 +1,54 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/rhel_system_roles/content/role/firewall/
+#
+# `ansible-playbook site.yml -l identity_management -t firewall`
+
+soe_firewall_enabled: true
+
+soe_firewall:
+  - previous: replaced
+
+  - zone: soe-redhat_idm
+    state: present
+    permanent: true
+
+  - service: soe-redhat_identity_management
+    short: SOE Red Hat IdM
+    description: |-
+      Standard Operating Environment (SOE)
+      Red Hat Identity Management (IdM)
+    port:
+      - 53/tcp           # Domain Name System (DNS)
+      - 53/udp           # Domain Name System (DNS)
+      - 80/tcp           # Hypertext Transfer Protocol (HTTP)
+      - 88/tcp           # Kerberos Key Distribution Center (KDC)
+      - 88/udp           # Kerberos Key Distribution Center (KDC)
+      - 123/udp          # Network Time Protocol (NTP)
+      - 135/tcp          # Distributed Computing Environment (DCE) Remote Procedure Call (RPC)
+      - 138/tcp          # Network Basic Input/Output System (NetBIOS) Datagram Service
+      - 139/tcp          # Network Basic Input/Output System (NetBIOS) Session Service
+      - 138/udp          # Network Basic Input/Output System (NetBIOS) Datagram Service
+      - 139/udp          # Network Basic Input/Output System (NetBIOS) Session Service
+      - 389/tcp          # Lightweight Directory Access Protocol (LDAP)
+      - 389/udp          # Lightweight Directory Access Protocol (LDAP)
+      - 443/tcp          # Hypertext Transfer Protocol Secure (HTTPS)
+      - 445/tcp          # Server Message Block (SMB)
+      - 445/udp          # Server Message Block (SMB)
+      - 464/tcp          # Kerberos Password Change & Set
+      - 464/udp          # Kerberos Password Change & Set
+      - 636/tcp          # Lightweight Directory Access Protocol Secure (LDAPS)
+      - 1024-1300/tcp    # Distributed Computing Environment (DCE) Remote Procedure Call (RPC)
+    state: present
+    permanent: true
+
+  - zone: soe-redhat_idm
+    service:
+      - dhcpv6-client
+      - soe-redhat_identity_management
+      - ssh
+    state: enabled
+    permanent: true
+
+  - set_default_zone: soe-redhat_idm
+    state: enabled
+    permanent: true

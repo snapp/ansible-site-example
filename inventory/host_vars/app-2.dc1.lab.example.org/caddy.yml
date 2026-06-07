@@ -1,0 +1,50 @@
+---
+# `ansible-playbook site.yml -l app-2.lab.example.org -t caddy`
+#
+# Secrets come from AAP credential injectors / vault, never committed:
+#   _vault_code_server_oauth_client_secret  # must equal the `code-server` client
+#                                           # secret in group_vars/keycloak/clients.yml
+#   _vault_code_server_cookie_secret        # openssl rand -base64 32 | tr -- '+/' '-_'
+
+# caddy_publish_ports:
+#   - '192.168.10.12:80:80/tcp'
+#   - '192.168.10.12:80:80/udp'
+#   - '192.168.10.12:443:443/tcp'
+#   - '192.168.10.12:443:443/udp'
+
+caddy_domains:
+  - |
+    # SNIPPET - IdM Automatic Certificate Management Environment (ACME)
+    (idm_caddy_acme_ca) {
+      tls {
+        ca https://idm-1.dc1.lab.example.org/acme/directory
+        ca_root /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+        key_type rsa4096
+      }
+    }
+  - |
+    ansible.lab.example.org, aap.lab.example.org {
+      import idm_caddy_acme_ca
+
+      reverse_proxy https://aap-27.dc1.lab.example.org {
+        header_up Host {host}                             # webuisend aap.lab.example.org upstream for keycloak redirects
+
+        transport http {
+          tls_server_name aap-27.dc1.lab.example.org      # SNI match backend certificate
+          tls_trust_pool file /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem  # proxy client trust IdM CA bundle
+        }
+      }
+    }
+  - |
+    keycloak.lab.example.org {
+      import idm_caddy_acme_ca
+
+      reverse_proxy https://kc-1.dc1.lab.example.org {
+        header_up Host {host}                             # send keycloak.lab.example.org upstream for keycloak redirects
+
+        transport http {
+          tls_server_name kc-1.dc1.lab.example.org       # SNI match backend certificate
+          tls_trust_pool file /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem  # proxy client trust IdM CA bundle
+        }
+      }
+    }

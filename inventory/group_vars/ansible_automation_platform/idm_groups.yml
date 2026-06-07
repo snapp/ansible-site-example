@@ -1,0 +1,15 @@
+---
+# ansible-playbook site.yml -l ansible_automation_platform -t redhat_idm_groups
+
+redhat_idm_groups:
+  - name: aap-admins
+    description: Ansible Automation Platform (AAP) Super Users
+    gid: 1000889
+    users:
+      - csnapp
+
+  - name: aap-users
+    description: Ansible Automation Platform (AAP) Users
+    gid: 1000890
+    users:
+      - csnapp

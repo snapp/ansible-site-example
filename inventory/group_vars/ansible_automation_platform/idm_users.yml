@@ -1,0 +1,13 @@
+---
+# ansible-playbook site.yml -l ansible_automation_platform -t redhat_idm_users
+
+redhat_idm_users:
+  - description: AAP Service Account
+    name:
+      username: aap
+      first: Ansible
+      last: Automation Platform
+      full: Ansible Automation Platform Service Account
+    initials: AAP
+    home: /srv/aap
+    enable_subid: true

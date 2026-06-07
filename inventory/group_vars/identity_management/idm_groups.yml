@@ -1,0 +1,29 @@
+---
+# ansible-playbook site.yml -l identity_management -t redhat_idm_groups
+
+redhat_idm_groups:
+  - name: admins
+    description: Identity Management (IdM) Administrators
+    users:
+      - admin
+      - csnapp
+
+  - name: editors
+    description: Identity Management (IdM) Limited Admins (can edit other users)
+    gid: 1000100
+
+  - name: admin-accounts
+    description: Global Administrator Accounts
+    gid: 1000000
+    users:
+      - csnapp
+
+  - name: service-accounts
+    description: Service Accounts
+    gid: 1000500
+    users:
+      - ansible
+      - satellite
+      # - aap
+      # - caddy
+      # - keycloak

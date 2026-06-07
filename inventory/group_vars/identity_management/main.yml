@@ -1,0 +1,50 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/rhel_idm/
+#
+# ansible-playbook site.yml -l identity_management
+
+# The Kerberos realm of the IdM server
+ipaserver_realm: "{{ idm_domain | upper }}"
+
+# Should PAM be configured to create a users home directory if it does not exist
+ipaclient_mkhomedir: true
+
+# Allow an already enrolled host can join again
+ipaclient_force_join: true
+
+# Create DNS A/AAAA records for each IP address on the client
+ipaclient_all_ip_addresses: true
+
+# The CA certificates for smartcard use
+ipasmartcard_server_ca_certs: /etc/ipa/ca.crt
+
+# The default group assigned to IdM users
+idm_default_group: "ipausers"
+
+# The default shell assigned to IdM users
+idm_default_shell: "/bin/bash"
+
+# The default home directory assigned to IdM users
+idm_default_email_domain: "{{ idm_domain }}"
+
+# The default home directory assigned to IdM users
+idm_default_home_directory: "/home"
+
+# The default number of records returned for searches
+idm_default_search_size_limit: 100
+
+# The maximum length a service account password can be used
+idm_service_account_max_life: 20000
+
+# The maximum length an administrator account password can be used
+idm_admin_account_max_life: 20000
+
+# Enable Windows Active Directory Security Identifiers
+idm_enable_sid: true
+
+# Set the default primary id range
+ipaserver_idstart: 100000
+ipaserver_idmax: 1999999
+
+# Add Windows Active Directory Security Identifiers to existing users and groups
+# idm_add_sids: true

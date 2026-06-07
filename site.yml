@@ -1,0 +1,35 @@
+---
+
+- name: Load Host Group bootstrap variable files
+  hosts: all
+  gather_facts: false
+  become: false
+  tags: always
+  vars:
+    bootstrap_directory: "{{ playbook_dir }}/bootstrap"
+  tasks:
+    - name: Check for bootstrap mode
+      ansible.builtin.include_role:
+        name: infra.soe.bootstrap
+      when:
+        - bootstrap | default(false) | bool
+
+- name: Verify Connectivity to Standard Operating Environment (SOE)
+  ansible.builtin.import_playbook: infra.soe.ping
+
+- name: Converge Red Hat Infrastructure Standard (RHIS) Standard Operating Environment (SOE)
+  ansible.builtin.import_playbook: infra.soe.site
+
+- name: Converge Application Stack
+  ansible.builtin.import_playbook: infra.apps.site
+
+- name: Reboot
+  hosts: all
+  gather_facts: false
+  tags: reboot
+  tasks:
+    - name: Reboot
+      ansible.builtin.include_role:
+        name: infra.soe.reboot
+      when:
+        - reboot | default(false) | bool

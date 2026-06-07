@@ -1,0 +1,9 @@
+---
+
+controller_inventories:
+  - name: site-example
+    description: Site Example
+    organization: Lab
+    prevent_instance_group_fallback: false
+...
+

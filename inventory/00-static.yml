@@ -1,0 +1,123 @@
+---
+# https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html
+# https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html#how-variables-are-merged
+# https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_variables.html#defining-variables-in-inventory
+
+all:
+  vars:
+    purpose_role: Ansible Site Example
+
+  children:
+
+    # Physical Location
+    location:
+      children:
+        dc1:
+          vars:
+            ansible_group_priority: 50
+        dc2:
+          vars:
+            ansible_group_priority: 50
+
+    # Patch Cycle and Service Level Agreement (SLA)
+    lifecycle:
+      children:
+        prod:
+        test:
+
+    # Operating System (OS)
+    os:
+      children:
+        redhat:
+          vars:
+            ansible_group_priority: 5
+            scap_profile: xccdf_org.ssgproject.content_profile_cis
+            scap_report_dir: /workspaces/ansible-site-example/reports/
+
+    provisioning:
+      children:
+        manually_managed:
+        terraform_managed:
+        satellite_registered:
+
+    role:
+      children:
+        ansible_automation_platform:
+          vars:
+            purpose_role: Red Hat Ansible Automation Platform (AAP)
+            ansible_group_priority: 10
+          children:
+            aap_installer:
+              vars:
+                ansible_group_priority: 20
+
+        application_server:
+          vars:
+            purpose_role: Application Server (Containers)
+            ansible_group_priority: 10
+          children:
+            caddy:
+              vars:
+                purpose_role: Caddy Transport Layer Security (TLS) Reverse Proxy
+                ansible_group_priority: 20
+
+        identity_management:
+          vars:
+            purpose_role: Red Hat Identity Management (IdM)
+            ansible_group_priority: 10
+          children:
+            idm_server:
+              vars:
+                ansible_group_priority: 20
+            idm_replica:
+              vars:
+                ansible_group_priority: 20
+
+        login:
+          vars:
+            purpose_role: Bastion Host
+            ansible_group_priority: 10
+
+        builder:
+          vars:
+            purpose_role: Build Environments
+            ansible_group_priority: 10
+          children:
+            image_builder:
+              vars:
+                purpose_role: Red Hat Image Builder
+                ansible_group_priority: 20
+
+            runner:
+              vars:
+                purpose_role: Continuous Integration / Continuous Deployment (CI/CD) Runner
+                ansible_group_priority: 20
+
+            workstation:
+              vars:
+                purpose_role: Development Workspace
+                ansible_group_priority: 20
+
+        satellite:
+          vars:
+            purpose_role: Red Hat Satellite
+            ansible_group_priority: 10
+          children:
+            satellite_server:
+              vars:
+                purpose_role: Red Hat Satellite Server
+                ansible_group_priority: 20
+
+            satellite_capsule:
+              vars:
+                purpose_role: Red Hat Satellite Capsule
+                ansible_group_priority: 20
+
+        keycloak:
+          vars:
+            purpose_role: Red Hat Build of Keycloak (RHBK) Single Sign-On
+            ansible_group_priority: 10
+
+    scap:
+      vars:
+        purpose_role: Security Content Automation Protocol (SCAP)

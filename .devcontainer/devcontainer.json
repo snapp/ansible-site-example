@@ -1,0 +1,60 @@
+{
+  "name": "🅐",
+  "build": {
+    "dockerfile": "${localWorkspaceFolder}/.devcontainer/Containerfile"
+  },
+  "initializeCommand": "bash ${localWorkspaceFolder}/.devcontainer/pre-create.sh",
+  "postStartCommand": "bash ${containerWorkspaceFolder}/.devcontainer/post-start.sh",
+  "privileged": false,
+  "remoteUser": "${localEnv:DEVCONTAINER_USER:ansible}",
+  "updateRemoteUserUID": false,
+  "appPort": ["127.0.0.1:8080:8080"],
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "code-server",
+      "protocol": "http",
+      "onAutoForward": "silent",
+      "requireLocalPort": true
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  },
+  "runArgs": [
+    "--name=${localEnv:DEVCONTAINER_NAME:example.org}",
+    "--userns=keep-id:uid=1000,gid=1000",
+    "--env-file=${localWorkspaceFolder}/.devcontainer/.env",
+    "--secret=${localEnv:SECRET_REDHAT_AUTOMATION_HUB_API_TOKEN},type=env,target=REDHAT_AUTOMATION_HUB_API_TOKEN",
+    "--secret=${localEnv:SECRET_ANSIBLE_SERVICE_ACCOUNT},type=env,target=TF_VAR_bootstrap_user",
+    "--secret=${localEnv:SECRET_ANSIBLE_SSH_KEY}",
+    "--secret=${localEnv:SECRET_ANSIBLE_BECOME_PASSWORD}",
+    "--secret=${localEnv:SECRET_ANSIBLE_VAULT_PASSWORD}"
+  ],
+  "mounts": [
+    "source=${localWorkspaceFolder}/.devcontainer/bash_history,target=${localEnv:DEVCONTAINER_USER_HOME:/home/ansible}/.bash_history,type=bind"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "github.vscode-github-actions",
+        "ms-python.python",
+        "ms-vscode.live-server",
+        "redhat.ansible",
+        "tamasfe.even-better-toml"
+      ],
+      "settings": {
+        "ansible.ansible.useFullyQualifiedCollectionNames": true,
+        "ansible.completion.provideModuleOptionAliases": true,
+        "ansible.completion.provideRedirectModules": true,
+        "ansible.mcpServer.enabled": true,
+        "ansible.validation.enabled": true,
+        "ansible.validation.lint.enabled": true,
+        "python.defaultInterpreterPath": "/usr/bin/python3.12",
+        "python.useEnvironmentsExtension": false,
+        "remote.restoreForwardedPorts": false,
+        "yaml.validate": true
+      }
+    }
+  }
+}

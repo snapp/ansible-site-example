@@ -1,0 +1,4 @@
+---
+# ansible-playbook site.yml -l identity_management -t idm_acme
+
+redhat_idm_acme_enabled: true

@@ -1,0 +1,49 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/rhel_idm/content/role/ipareplica/
+#
+# ansible-playbook site.yml -l idm_replica
+
+# Check for minimum required memory for the deployment (NOTE: production should leave this enabled)
+ipareplica_mem_check: false
+
+# The primary DNS domain for the IdM server
+ipareplica_domain: "{{ idm_domain }}"
+
+# Active Directory Trust
+ipareplica_setup_adtrust: false
+
+# The NetBIOS name for the IdM domain.
+ipareplica_netbios_name: "{{ idm_domain.split('.')[0] | upper }}"
+
+# Configure an integrated DNS server, create DNS zone specified by domain
+ipareplica_setup_dns: true
+
+## Disable DNSSEC validation on this server
+ipareplica_no_dnssec_validation: true
+
+# The reverse DNS zones to use
+ipareplica_reverse_zones: "{{ idm_reverse_zones | default([]) }}"
+
+# Allow creation of (reverse) zone even if the zone is already resolvable
+ipareplica_allow_zone_overlap: true
+
+# Try to resolve reverse records and reverse zones for server IP addresses
+ipareplica_auto_reverse: true
+
+## Do not add any DNS forwarders (i.e. Root DNS servers will be used instead)
+ipareplica_no_forwarders: false
+
+# DNS forwarders
+ipareplica_forwarders: "{{ idm_forwarders | default([]) }}"
+
+# DNS forwarding policy for forwarders
+ipareplica_forward_policy: only
+
+# Disable firewall configuration (soe_firewall will be used instead)
+ipareplica_setup_firewalld: false
+
+# The firewall zone to use (if enabled)
+ipareplica_firewalld_zone: soe-redhat_idm
+
+# Configure a dogtag CA
+ipareplica_setup_ca: true

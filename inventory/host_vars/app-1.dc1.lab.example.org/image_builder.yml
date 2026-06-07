@@ -1,0 +1,22 @@
+---
+# ansible-playbook site.yml -l app-1.lab.example.org -t image_builder
+
+# Reference the imagebuilder-users IdM group
+redhat_image_builder_users: "{{ (redhat_idm_groups | selectattr('name', 'equalto', 'imagebuilder-users') | first).users }}"
+
+redhat_image_builder_repositories:
+
+  # Latest RHEL 10 packages published to RHEL Content View and promoted to Production Lifecycle Environment
+  - name: rhel-10
+    baseos_repo_url: "{{ satellite_baseurl }}/{{ satellite_organization }}/prod/rhel/content/dist/rhel10/10/x86_64/baseos/os"
+    appstream_repo_url: "{{ satellite_baseurl }}/{{ satellite_organization }}/prod/rhel/content/dist/rhel10/10/x86_64/appstream/os"
+
+  # Latest RHEL 9 packages published to RHEL Content View and promoted to Production Lifecycle Environment
+  - name: rhel-9
+    baseos_repo_url: "{{ satellite_baseurl }}/{{ satellite_organization }}/prod/rhel/content/dist/rhel9/9/x86_64/baseos/os"
+    appstream_repo_url: "{{ satellite_baseurl }}/{{ satellite_organization }}/prod/rhel/content/dist/rhel9/9/x86_64/appstream/os"
+
+  # Latest RHEL 8 packages published to RHEL Content View and promoted to Production Lifecycle Environment
+  - name: rhel-8
+    baseos_repo_url: "{{ satellite_baseurl }}/{{ satellite_organization }}/prod/rhel/content/dist/rhel8/8/x86_64/baseos/os"
+    appstream_repo_url: "{{ satellite_baseurl }}/{{ satellite_organization }}/prod/rhel/content/dist/rhel8/8/x86_64/appstream/os"

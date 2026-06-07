@@ -1,0 +1,38 @@
+---
+# `ansible-playbook site.yml -l ai_webui -t ai_gws`
+#
+# One isolated Google Workspace MCP container per user, co-located with Open WebUI
+# on ai.network (runs on the ai_webui host — app-1 — alongside ai_inference).
+#
+# Secrets come from AAP credential injectors / vault, never committed:
+#   _vault_ai_gws_google_client_id       # shared GCP OAuth client id
+#   _vault_ai_gws_google_client_secret   # shared GCP OAuth client secret
+#   _vault_ai_gws_<username>_api_key      # per-user mcpo Bearer key; openssl rand -hex 32
+
+# Shared GCP OAuth *client* — one app identity used by every account. Only each
+# user's OAuth *tokens* are isolated (written into their container's volumes at
+# first consent).
+ai_gws_google_client_id: "{{ _vault_ai_gws_google_client_id }}"
+
+ai_gws_google_client_secret: "{{ _vault_ai_gws_google_client_secret }}"
+
+# One entry per Open WebUI user / Google account. `username` must be ^[a-z0-9-]+$
+# (it becomes the container/volume names). Register each container as its own
+# Open WebUI External Tool connection, ACL'd to that user's `owui_group`.
+ai_gws_users:
+  - username: alice
+    google_account: alice@example.org
+    owui_group: gws-alice
+    api_key: "{{ _vault_ai_gws_alice_api_key }}"
+
+  - username: bob
+    google_account: bob@example.org
+    owui_group: gws-bob
+    api_key: "{{ _vault_ai_gws_bob_api_key }}"
+
+# Read-only posture is set by granting only read-only Google scopes at consent.
+# Optionally also disable write-capable tools at the mcpo layer (confirm names):
+# ai_gws_disabled_tools:
+#   - drive_create_file
+#   - gmail_send_message
+

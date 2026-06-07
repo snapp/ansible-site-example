@@ -1,0 +1,15 @@
+---
+# Attempt to lookup become password
+ansible_become_pass: "{{ lookup('file', '/run/secrets/example-ansible_become_password') | default(omit) }}"
+
+# The primary DNS domain for the IdM server
+idm_domain: example.org
+
+# The primary realm for the Keycloak server
+keycloak_primary_realm: example-org
+
+# The primary URL for the Keycloak service
+keycloak_base_url: https://sso.example.org
+
+# The primary URL for the Ansible Automation Platform (AAP) service
+aap_base_url: https://aap.lab.example.org

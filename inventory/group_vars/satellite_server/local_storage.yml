@@ -1,0 +1,50 @@
+---
+# `ansible-playbook site.yml -l satellite_server -t local_storage`
+
+local_storage_pv:
+  device: /dev/vda
+  partition: 4
+  growfs: true
+
+local_storage_lv:
+  - name: rootvg
+    type: lvm
+    disks:
+      - /dev/vda4
+    volumes:
+      - name: homelv
+        size: 1 GiB
+        mount_point: /home
+        fs_type: xfs
+      - name: rootlv
+        size: 10 GiB
+        mount_point: /
+        fs_type: xfs
+      - name: tmplv
+        size: 5 GiB
+        mount_point: /tmp
+        fs_type: xfs
+      - name: var_lib_pgsqllv
+        size: 15 GiB
+        mount_point: /var/lib/pgsql
+        fs_type: xfs
+      - name: var_lib_pulplv
+        size: 150 GiB
+        mount_point: /var/lib/pulp
+        fs_type: xfs
+      - name: var_log_auditlv
+        size: 5 GiB
+        mount_point: /var/log/audit
+        fs_type: xfs
+      - name: var_loglv
+        size: 5 GiB
+        mount_point: /var/log
+        fs_type: xfs
+      - name: var_tmplv
+        size: 5 GiB
+        mount_point: /var/tmp
+        fs_type: xfs
+      - name: varlv
+        size: 2 GiB
+        mount_point: /var
+        fs_type: xfs

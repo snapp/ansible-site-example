@@ -1,0 +1,7 @@
+---
+
+gateway_organizations:
+  - name: Lab
+    description: Example Org
+...
+

@@ -1,0 +1,51 @@
+---
+# ansible-playbook site.yml -l application_server -t redhat_idm_groups
+
+redhat_idm_groups:
+  - name: matrix-admins
+    description: Matrix Administrators
+    users:
+      - csnapp
+
+  - name: matrix-users
+    description: Matrix Users
+    users:
+      - csnapp
+
+  - name: webui-user
+    description: Open WebUI Users
+    users:
+      - csnapp
+
+  - name: webui-admin
+    description: Open WebUI Administrators
+    users:
+      - csnapp
+
+  - name: grafana-admin
+    description: Grafana Administrators
+    users:
+      - csnapp
+
+  - name: grafana-editor
+    description: Grafana Editors
+    users: []
+
+  - name: netbird-admins
+    description: NetBird Administrators
+    users:
+      - csnapp
+
+  - name: netbird-users
+    description: NetBird Users
+    users:
+      - csnapp
+
+  # Gate 1 of 2 for code-server: oauth2-proxy checks this group in the `groups`
+  # claim before Caddy will route a request anywhere. Gate 2 is Caddy matching
+  # the user's preferred_username to a code_server_users[] entry, so membership
+  # here alone is necessary but not sufficient.
+  - name: code-server-users
+    description: Code Server Web IDE Users
+    users:
+      - csnapp

@@ -1,0 +1,42 @@
+---
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/rhel_system_roles/content/role/firewall/
+#
+# `ansible-playbook site.yml -l ansible_automation_platform -t firewall`
+
+soe_firewall:
+  # Authoritative reset: this file is the single source of truth.
+  - previous: replaced
+
+  - zone: soe-redhat_aap
+    state: present
+    permanent: true
+
+  - service: soe-redhat_ansible_automation_platform
+    short: SOE Red Hat AAP
+    description: |-
+      Standard Operating Environment (SOE)
+      Red Hat Ansible Automation Platform (AAP)
+    port:
+      - 443/tcp          # Hypertext Transfer Protocol Secure (HTTPS)
+      - 5432/tcp         # PostgreSQL Database
+      - 6379/tcp         # Redis
+      - 8443/tcp         # Automation Controller (HTTPS)
+      - 8444/tcp         # Automation Hub (HTTPS)
+      - 8445/tcp         # Event-Driven Ansible (HTTPS)
+      - 8446/tcp         # Platform Gateway (HTTPS)
+      - 27199/tcp        # Ansible Automation Platform (AAP) Receptor for mesh network control plane clustering
+    state: present
+    permanent: true
+
+  - zone: soe-redhat_aap
+    service:
+      - dhcpv6-client
+      - soe-redhat_ansible_automation_platform
+      - ssh
+    state: enabled
+    permanent: true
+
+  - set_default_zone: soe-redhat_aap
+    state: enabled
+    permanent: true
+

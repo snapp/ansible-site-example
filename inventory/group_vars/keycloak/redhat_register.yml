@@ -1,0 +1,11 @@
+---
+# https://access.redhat.com/articles/rhc
+# https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/10/html-single/automating_system_administration_by_using_rhel_system_roles/index#using-the-rhc-system-role-to-register-the-system_automating-system-administration-by-using-rhel-system-roles
+# https://console.redhat.com/ansible/automation-hub/repo/published/redhat/rhel_system_roles/content/role/rhc/
+#
+# `ansible-playbook site.yml -l keycloak -t redhat_register`
+
+satellite_host_group: prod/rhel9/server
+
+satellite_activation_keys:
+  - prod-rhel9-server

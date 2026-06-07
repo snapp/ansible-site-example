@@ -1,0 +1,4 @@
+---
+# `ansible-playbook site.yml -l app-2.lab.example.org -t nvidia`
+
+nvidia_driver_enabled: true

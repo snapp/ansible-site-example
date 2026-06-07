@@ -1,0 +1,7 @@
+---
+
+ai_webui_publish_port: '10.0.10.11:8080:8080'
+
+ai_webui_oauth_client_id: "{{ _vault_ai_webui_oauth_client_id }}"
+
+ai_webui_oauth_client_secret: "{{ _vault_ai_webui_oauth_client_secret }}"

@@ -1,0 +1,14 @@
+---
+# ansible-playbook site.yml -l ansible_automation_platform -t redhat_idm_hbac
+
+redhat_idm_hbac_rules:
+  - name: allow_ansible_automation_platform
+    description: Allow users to access Ansible Automation Platform
+    servicecategory: all
+    groups:
+      - aap-admins
+      - aap-users
+    users:
+      - aap
+    hosts:
+      - aap-27.dc1.lab.example.org
